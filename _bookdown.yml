@@ -1,2 +1,10 @@
-book_filename:"Assessment_2_ETO5513"
-delete_merged_file:true
+book_filename: "Assessment_2_ETO5513"
+delete_merged_file: true
+
+rmd_files:
+  - index.Rmd
+  - A1.Rmd
+  - A2.Rmd
+  - A3.Rmd
+  - A4.Rmd
+  - A6.Rmd
