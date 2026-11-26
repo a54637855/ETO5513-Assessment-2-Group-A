@@ -164,22 +164,20 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p>The A2 section will focus on youth employment, investigating key trends and issues affecting young people, this will be undertaken by Haris Muhammadzai.</p>
 <p><strong>Research Question 1:</strong> How has youth employment and unemployment rates changed across different countries over time?</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="youth-and-employment.html#cb1-1" tabindex="-1"></a>table1 <span class="ot">&lt;-</span> jobs <span class="sc">%&gt;%</span></span>
-<span id="cb1-2"><a href="youth-and-employment.html#cb1-2" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">2010</span>, <span class="dv">2015</span>, <span class="dv">2019</span>, <span class="dv">2020</span>, <span class="dv">2023</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb1-3"><a href="youth-and-employment.html#cb1-3" tabindex="-1"></a>  <span class="fu">group_by</span>(year) <span class="sc">%&gt;%</span></span>
-<span id="cb1-4"><a href="youth-and-employment.html#cb1-4" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb1-5"><a href="youth-and-employment.html#cb1-5" tabindex="-1"></a>    <span class="at">Youth_Employment =</span> <span class="fu">mean</span>(employment_youth, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb1-6"><a href="youth-and-employment.html#cb1-6" tabindex="-1"></a>    <span class="at">Youth_Unemployment =</span> <span class="fu">mean</span>(unemp_youth, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb1-7"><a href="youth-and-employment.html#cb1-7" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb1-8"><a href="youth-and-employment.html#cb1-8" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb1-9"><a href="youth-and-employment.html#cb1-9" tabindex="-1"></a>    <span class="at">Youth_Employment =</span> <span class="fu">round</span>(Youth_Employment, <span class="dv">2</span>),</span>
-<span id="cb1-10"><a href="youth-and-employment.html#cb1-10" tabindex="-1"></a>    <span class="at">Youth_Unemployment =</span> <span class="fu">round</span>(Youth_Unemployment, <span class="dv">2</span>)</span>
-<span id="cb1-11"><a href="youth-and-employment.html#cb1-11" tabindex="-1"></a>  )</span>
-<span id="cb1-12"><a href="youth-and-employment.html#cb1-12" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="youth-and-employment.html#cb1-13" tabindex="-1"></a><span class="fu">kable</span>(</span>
-<span id="cb1-14"><a href="youth-and-employment.html#cb1-14" tabindex="-1"></a>  table1,</span>
-<span id="cb1-15"><a href="youth-and-employment.html#cb1-15" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">&quot;Average Youth Employment and Unemployment Rates&quot;</span>,</span>
-<span id="cb1-16"><a href="youth-and-employment.html#cb1-16" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Year&quot;</span>, <span class="st">&quot;Youth Employment (%)&quot;</span>, <span class="st">&quot;Youth Unemployment (%)&quot;</span>)</span>
-<span id="cb1-17"><a href="youth-and-employment.html#cb1-17" tabindex="-1"></a>)</span></code></pre></div>
+<span id="cb1-2"><a href="youth-and-employment.html#cb1-2" tabindex="-1"></a><span class="fu">filter</span>(year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">2010</span>, <span class="dv">2015</span>, <span class="dv">2019</span>, <span class="dv">2020</span>, <span class="dv">2023</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb1-3"><a href="youth-and-employment.html#cb1-3" tabindex="-1"></a><span class="fu">group_by</span>(year) <span class="sc">%&gt;%</span></span>
+<span id="cb1-4"><a href="youth-and-employment.html#cb1-4" tabindex="-1"></a><span class="fu">summarise</span>(<span class="at">Youth_Employment =</span> <span class="fu">mean</span>(employment_youth, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">Youth_Unemployment =</span> <span class="fu">mean</span>(unemp_youth, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-5"><a href="youth-and-employment.html#cb1-5" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb1-6"><a href="youth-and-employment.html#cb1-6" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb1-7"><a href="youth-and-employment.html#cb1-7" tabindex="-1"></a>  <span class="at">Youth_Employment =</span> <span class="fu">round</span>(Youth_Employment, <span class="dv">2</span>),</span>
+<span id="cb1-8"><a href="youth-and-employment.html#cb1-8" tabindex="-1"></a>  <span class="at">Youth_Unemployment =</span> <span class="fu">round</span>(Youth_Unemployment, <span class="dv">2</span>)</span>
+<span id="cb1-9"><a href="youth-and-employment.html#cb1-9" tabindex="-1"></a>  )</span>
+<span id="cb1-10"><a href="youth-and-employment.html#cb1-10" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="youth-and-employment.html#cb1-11" tabindex="-1"></a><span class="fu">kable</span>(</span>
+<span id="cb1-12"><a href="youth-and-employment.html#cb1-12" tabindex="-1"></a>  table1,</span>
+<span id="cb1-13"><a href="youth-and-employment.html#cb1-13" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">&quot;Average Youth Employment and Unemployment Rates&quot;</span>,</span>
+<span id="cb1-14"><a href="youth-and-employment.html#cb1-14" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Year&quot;</span>, <span class="st">&quot;Youth Employment (%)&quot;</span>, <span class="st">&quot;Youth Unemployment (%)&quot;</span>)</span>
+<span id="cb1-15"><a href="youth-and-employment.html#cb1-15" tabindex="-1"></a>)</span></code></pre></div>
 <table>
 <caption><span id="tab:unnamed-chunk-2">Table 2.1: </span>Average Youth Employment and Unemployment Rates</caption>
 <thead>
@@ -218,6 +216,56 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </tbody>
 </table>
 <p><strong>Research Question 2:</strong> Which geographical regions (Europe, Middle East, etc) have the highest and lowest youth employment and unemployment rates?</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="youth-and-employment.html#cb2-1" tabindex="-1"></a>table2 <span class="ot">&lt;-</span> jobs <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(region) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">Youth_Employment =</span> <span class="fu">mean</span>(employment_youth, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">Youth_Unemployment =</span> <span class="fu">mean</span>(unemp_youth, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">Youth_Employment =</span> <span class="fu">round</span>(Youth_Employment, <span class="dv">2</span>), <span class="at">Youth_Unemployment =</span> <span class="fu">round</span>(Youth_Unemployment, <span class="dv">2</span>)) <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(Youth_Employment))</span>
+<span id="cb2-2"><a href="youth-and-employment.html#cb2-2" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="youth-and-employment.html#cb2-3" tabindex="-1"></a><span class="fu">kable</span>(table2, <span class="at">caption =</span> <span class="st">&quot;Average Youth Employment and Unemployment Rates Per Region&quot;</span>, <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Region&quot;</span>, <span class="st">&quot;Youth Employment (%)&quot;</span>, <span class="st">&quot;Youth Unemployment (%)&quot;</span>))</span></code></pre></div>
+<table style="width:100%;">
+<caption><span id="tab:unnamed-chunk-3">Table 2.2: </span>Average Youth Employment and Unemployment Rates Per Region</caption>
+<colgroup>
+<col width="53%" />
+<col width="22%" />
+<col width="24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Region</th>
+<th align="right">Youth Employment (%)</th>
+<th align="right">Youth Unemployment (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">East Asia &amp; Pacific</td>
+<td align="right">43.91</td>
+<td align="right">8.20</td>
+</tr>
+<tr class="even">
+<td align="left">Latin America &amp; Caribbean</td>
+<td align="right">38.90</td>
+<td align="right">17.02</td>
+</tr>
+<tr class="odd">
+<td align="left">Sub-Saharan Africa</td>
+<td align="right">38.46</td>
+<td align="right">14.97</td>
+</tr>
+<tr class="even">
+<td align="left">South Asia</td>
+<td align="right">29.89</td>
+<td align="right">17.35</td>
+</tr>
+<tr class="odd">
+<td align="left">Europe &amp; Central Asia</td>
+<td align="right">28.42</td>
+<td align="right">22.20</td>
+</tr>
+<tr class="even">
+<td align="left">Middle East, North Africa, Afghanistan &amp; Pakistan</td>
+<td align="right">20.36</td>
+<td align="right">31.06</td>
+</tr>
+</tbody>
+</table>
 
 </div>
             </section>
