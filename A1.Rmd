@@ -1,1 +1,8 @@
 # A1
+```{r section one}
+library(tidyverse)
+data<-read.csv("jobs_developing_2010_2023.csv") %>% select(country,region,income_group,year,employment_m,employment_f) %>% mutate(difference=employment_m - employment_f)
+
+head(data)
+```
+
