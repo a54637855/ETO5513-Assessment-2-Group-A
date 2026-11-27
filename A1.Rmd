@@ -1,6 +1,6 @@
 # A1- Women at Work
 
-This part of the analysis focuses on the topic of Women at Work, using the World Bank employment in developing countries data set (World Bank, n.d). Firstly, changes in women's employment rate will be analysed, across time (2010-2023), location and economic income group. Following this, the difference in employment rates between men and women will be analysed, also using variables of time, location and income group to provide insight.
+This analysis focuses on the topic of 'Women at Work'. Firstly, changes in the women's employment rate will be analysed, across time (2010-2023), location and economic income group. The difference in employment rates between men and women will also be analysed,using the same additional variables.
 ```{r section one, echo=FALSE}
 library(tidyverse)
 data<-read.csv("jobs_developing_2010_2023.csv") %>% select(country,region,income_group,year,employment_m,employment_f) %>% mutate(difference=employment_m - employment_f)
@@ -13,19 +13,22 @@ summary_data <- summary(data$employment_f) %>% as.list() %>% as_tibble() %>% mut
 
 knitr::kable(summary_data,caption="Summary statistics for Women's Employment Rate, Developing Countries, 2010-2023")
 ```
-
+Initial summary statistics from the table @ref(tab:section-two) highlight the data falls into a wide range, between 3.36% and 83.17%. However, most of the data is clustered between 34.33%-57.69%, with the median being 46.22%.   
 ``` {r section-two-1, echo=FALSE, warning=FALSE, message=FALSE,fig.width=10, fig.height=5,out.width="100%" , fig.cap="Women's Employment rate over time, separated by geographic region and income group."}
 ggplot(data, aes(x=year,y=employment_f,color=income_group))+ geom_point(alpha=0.25,size=0.8)+geom_smooth(se=FALSE, size=1.1)+facet_wrap(~region)+theme_minimal()+labs( title="Women's Employment Rate Over Time", x="Year",y="Employment Rate (percentage)",colour= "Region")
 ```
+The figure(@tab:section-two-1) highlights that over the time period, rates have generally been stable, with some fluctuation. East Asia and Sub-Saharan Africa had the highest overall rates, particularly across countries with a lower income. In most regions, low and lower middle income countries displayed a higher rate than upper middle income areas.The exception to this is South Asia and Latin America & Caribbean, which had very similar rates.
 
-## How has the difference in Employment Rates for Men and Women changed over time and location? 
+## How has the difference in Employment Rates for Men and Women changed over time? 
 ```{r section-three, echo=FALSE, warning=FALSE, message=FALSE}
 summary_data2 <- summary(data$difference) %>% as.list() %>% as_tibble() %>% mutate(across(everything(),~round(.x,2)))
 
 knitr::kable(summary_data2,caption="Summary statistics for difference between Mens and Women's Employment Rate, Developing Countries, 2010-2023")
 ```
-
-```{r section-three-1, echo=FALSE, warning=FALSE, message=FALSE, fig.width=10, fig.height=5,out.width="100%" , fig.cap="Difference between employment rates, separated by geographic region and income group."}
-ggplot(data, aes(x=year,y=difference,fill=income_group))+ geom_boxplot(alpha=0.28,outlier.alpha =0.2)+scale_x_continuous(breaks=scales::breaks_pretty(n=6))+facet_wrap(~region)+theme_minimal()+labs( title="Gap between Mens and Women's Employment Rate Over Time", x="Year",y="Employment Rate (percentage)",fill= "Region")
+Summary statistics from table @ref(tab:section-three) indicate that the median gap in employment rates was 16.76%. Most values clustered around the range of 10.26%-28.55%. However, the minimum indicated an observation where the women's employment rate was 3.74% higher. 
+```{r section-three-1, echo=FALSE, warning=FALSE, message=FALSE, fig.width=15, fig.height=5,out.width="100%" , fig.cap="Difference between employment rates, separated by geographic region and income group."}
+ggplot(data, aes(x=cut(year, breaks=3, dig.lab=4),y=difference,fill=income_group))+ geom_boxplot(alpha=0.28,outlier.alpha =0.2)+facet_wrap(~region)+theme_minimal()+labs( title="Gap between Mens and Women's Employment Rate Over Time", x="Year",y="Employment Rate (percentage)",fill= "Region")
 ```
+Figure @ref(section-three-1) highlights that Sub-Saharan Africa had the lowest gap, across all income levels and the entire time period.East Asia & Pacific and Europe & Central Asia consistently displayed the most difference across income levels.South Asia and Latin America & Caribbean followed a similar pattern, with lower middle income countries displaying a much wider range. 
 
+Across the time period, most areas showed little change in the median rate.
