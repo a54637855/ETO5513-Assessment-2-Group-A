@@ -17,6 +17,9 @@ header-includes:
   - \titleclass{\chapter}{straight}
   - \titleformat{\chapter}{\normalfont\LARGE\bfseries}{\thechapter}{0.6em}{}
   - \titlespacing*{\chapter}{0pt}{24pt}{12pt}
+  - \usepackage{etoolbox}
+  - \apptocmd{\tableofcontents}{\clearpage}{}{}
+  - \pagestyle{plain}
   - \usepackage{fvextra}
   - \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
 bibliography: references.bib
