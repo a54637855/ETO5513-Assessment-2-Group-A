@@ -4,7 +4,15 @@ subtitle: "Jobs in Developing Economies: Employment Rates, 2010-2023"
 date: "`r format(Sys.Date(), '%d %B %Y')`"
 site: bookdown::bookdown_site
 documentclass: book
-classoption: openany
+classoption:
+  - openany
+  - oneside
+papersize: a4
+geometry: margin=2cm
+header-includes:
+  - \usepackage{float}
+  - \usepackage{fvextra}
+  - \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
 bibliography: references.bib
 link-citations: yes
 ---
