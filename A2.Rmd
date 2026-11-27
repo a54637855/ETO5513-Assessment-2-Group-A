@@ -13,8 +13,6 @@ The A2 section will focus on youth employment, investigating key trends and issu
 
 **Research Question 1:** How has youth employment and unemployment rates changed across different countries over time?
 
-**Research Question 2:** Which geographical regions (Europe, Middle East, etc) have the highest and lowest youth employment and unemployment rates?
-
 ```{r, echo= FALSE}
 table1 <- jobs %>%
   filter(year %in% c(2010, 2015, 2019, 2020, 2023)) %>%
@@ -36,9 +34,52 @@ kable(
   kableExtra::kable_styling(position = "left")
 ```
 
+```{r, fig.align='left', out.width='80%', fig.cap="Youth Employment and Unemployment Trends Across Countries (2010–2023)", echo=FALSE}
+
+yearly_data <- jobs %>%
+  group_by(year) %>%
+  summarise(
+    Youth_Employment = mean(employment_youth, na.rm = TRUE),
+    Youth_Unemployment = mean(unemp_youth, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  pivot_longer(
+    cols = c(Youth_Employment, Youth_Unemployment),
+    names_to = "Indicator",
+    values_to = "Rate"
+  ) %>%
+  mutate(
+    Indicator = recode(
+      Indicator,
+      Youth_Employment = "Youth Employment",
+      Youth_Unemployment = "Youth Unemployment"
+    )
+  )
+
+ggplot(yearly_data,
+       aes(x = year, y = Rate, colour = Indicator)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  scale_colour_manual(
+    values = c(
+      "Youth Employment" = "steelblue",
+      "Youth Unemployment" = "firebrick"
+    )
+  ) +
+  labs(
+    x = "Year",
+    y = "Average Rate (%)",
+    colour = "Indicator"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "bottom"
+  )
+```
 
 
-**Research Question 2:** Which geographical regions (Europe, Middle East, etc) have the highest and lowest youth employment and unemployment rates?
+
+**Research Question 2:** Which geographical regions (Europe, Middle East, etc) have the highest and lowest youth employment and unemployment rates? 
 
 ```{r, echo=FALSE}
 table2 <- jobs %>% group_by(region) %>% summarise(Youth_Employment = mean(employment_youth, na.rm = TRUE), Youth_Unemployment = mean(unemp_youth, na.rm = TRUE)) %>% mutate(Youth_Employment = round(Youth_Employment, 2), Youth_Unemployment = round(Youth_Unemployment, 2)) %>% arrange(desc(Youth_Employment))
