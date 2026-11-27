@@ -83,8 +83,21 @@ ggplot(trend, aes(x = year)) +
 ```
 
 ```{r a4-tab1, echo = FALSE}
-# Table 1: employment in 2019 vs 2020 vs 2023, e.g. by region or income group
-# kable(..., caption = "CAPTION FOR TABLE 1")
+table_a4_1 <- covid %>%
+  filter(!is.na(recovered)) %>%
+  group_by(region_short) %>%
+  summarise(n = n(),
+            m2019 = median(y2019),
+            m2020 = median(y2020),
+            m2023 = median(y2023),
+            drop = median(drop_2020),
+            rec = 100 * mean(recovered)) %>%
+  arrange(drop)
+
+kable(table_a4_1, digits = 1,
+      caption = "COVID-19 shock and recovery by region: median employment rate (%) in 2019, 2020 and 2023, median change 2019-2020 (percentage points) and share of countries back at or above their 2019 rate by 2023",
+      col.names = c("Region", "Countries", "2019", "2020", "2023",
+                    "Change 2019-20 (pts)", "Recovered by 2023 (%)"))
 ```
 
 ## Does faster GDP growth go with rising employment? {#a4-rq2}
