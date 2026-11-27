@@ -1,1 +1,51 @@
-# A4
+# Jobs and the economy {#jobs-economy}
+
+```{r a4-setup, include = FALSE}
+library(dplyr)
+library(ggplot2)
+library(knitr)
+
+jobs <- read.csv("jobs_developing_2010_2023.csv")
+
+# Year-on-year change in the employment rate (percentage points), within each country.
+# Used to compare employment with GDP growth in the same year.
+jobs_a4 <- jobs %>%
+  arrange(country, year) %>%
+  group_by(country) %>%
+  mutate(employment_change = employment - lag(employment)) %>%
+  ungroup()
+```
+
+The A4 section looks at how jobs move with the wider economy, including the shock of COVID-19. This section is undertaken by Trang Nguyen.
+
+## How did COVID-19 affect employment, and which countries had recovered by 2023? {#a4-rq1}
+
+**Research Question 1:** How did COVID-19 affect the employment rate in developing countries, and which countries had recovered their pre-COVID level by 2023?
+
+<!-- Write ~125 words here. Refer to Figure \@ref(fig:a4-fig1) and Table \@ref(tab:a4-tab1). -->
+
+```{r a4-fig1, echo = FALSE, fig.cap = "CAPTION FOR FIGURE 1"}
+# Figure 1: employment rate over time, e.g. median by year or by region (2010-2023)
+```
+
+```{r a4-tab1, echo = FALSE}
+# Table 1: employment in 2019 vs 2020 vs 2023, e.g. by region or income group
+# kable(..., caption = "CAPTION FOR TABLE 1")
+```
+
+## Does faster GDP growth go with rising employment? {#a4-rq2}
+
+**Research Question 2:** Is faster GDP growth associated with a rise in the employment rate?
+
+<!-- Write ~125 words here. Refer to Figure \@ref(fig:a4-fig2) and Table \@ref(tab:a4-tab2).
+     Use jobs_a4$employment_change (change in percentage points from the previous year)
+     against gdp_growth. Consider showing 2020-21 separately. Correlation is not causation. -->
+
+```{r a4-fig2, echo = FALSE, fig.cap = "CAPTION FOR FIGURE 2"}
+# Figure 2: gdp_growth (x) vs employment_change (y)
+```
+
+```{r a4-tab2, echo = FALSE}
+# Table 2: e.g. correlation or average employment change by GDP growth band
+# kable(..., caption = "CAPTION FOR TABLE 2")
+```
