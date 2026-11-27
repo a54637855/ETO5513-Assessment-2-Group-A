@@ -1,6 +1,5 @@
 book_filename: "Assessment_2_ETO5513"
 delete_merged_file: true
-
 rmd_files:
   - index.Rmd
   - A1.Rmd
