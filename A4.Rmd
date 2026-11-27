@@ -108,11 +108,32 @@ kable(table_a4_1, digits = 1,
      Use jobs_a4$employment_change (change in percentage points from the previous year)
      against gdp_growth. Consider showing 2020-21 separately. Correlation is not causation. -->
 
-```{r a4-fig2, echo = FALSE, fig.cap = "CAPTION FOR FIGURE 2"}
-# Figure 2: gdp_growth (x) vs employment_change (y)
+```{r a4-fig2, echo = FALSE, fig.width = 8, fig.height = 5, fig.cap = paste0("Employment followed GDP growth closely only during the COVID-19 shock. Each point is one country in one year; line: linear fit. The x-axis is limited to -25% to +25% (", n_outside, " extreme points not shown, all kept in Table 2). Source: World Bank WDI.")}
+ggplot(growth, aes(x = gdp_growth, y = employment_change)) +
+  geom_hline(yintercept = 0, colour = "grey60") +
+  geom_vline(xintercept = 0, colour = "grey60") +
+  geom_point(alpha = 0.35, size = 1.2, colour = "steelblue4") +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE,
+              colour = "darkorange3", linewidth = 0.8) +
+  facet_wrap(~ period, ncol = 4) +
+  coord_cartesian(xlim = c(-x_limit, x_limit)) +
+  labs(x = "GDP growth (% per year)",
+       y = "Change in employment rate (pts)") +
+  theme_minimal() +
+  theme(panel.grid.minor = element_blank())
 ```
 
 ```{r a4-tab2, echo = FALSE}
-# Table 2: e.g. correlation or average employment change by GDP growth band
-# kable(..., caption = "CAPTION FOR TABLE 2")
+table_a4_2 <- growth %>%
+  group_by(period) %>%
+  summarise(n = n(),
+            med_growth = median(gdp_growth),
+            med_change = median(employment_change),
+            r = cor(gdp_growth, employment_change),
+            slope = coef(lm(employment_change ~ gdp_growth))[2])
+
+kable(table_a4_2, digits = 2,
+      caption = "GDP growth and employment change by period: number of country-years, medians, Pearson correlation and slope (change in employment rate, in points, per 1 percentage point of GDP growth)",
+      col.names = c("Period", "Country-years", "Median GDP growth (%)",
+                    "Median employment change (pts)", "Correlation", "Slope"))
 ```
