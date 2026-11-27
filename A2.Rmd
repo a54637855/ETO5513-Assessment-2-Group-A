@@ -1,23 +1,17 @@
 # Youth and employment
 
-<<<<<<< HEAD
-=======
 ```{r, include = FALSE}
 library(dplyr)
 library(knitr)
 jobs <- read.csv("jobs_developing_2010_2023.csv")
 ```
 
-
->>>>>>> haris_muhammadzai
 The A2 section will focus on youth employment, investigating key trends and issues affecting young people, this will be undertaken by Haris Muhammadzai. 
 
 **Research Question 1:** How has youth employment and unemployment rates changed across different countries over time?
 
-<<<<<<< HEAD
 **Research Question 2:** Which geographical regions (Europe, Middle East, etc) have the highest and lowest youth employment and unemployment rates?
 
-=======
 ```{r}
 table1 <- jobs %>%
 filter(year %in% c(2010, 2015, 2019, 2020, 2023)) %>%
@@ -45,4 +39,3 @@ table2 <- jobs %>% group_by(region) %>% summarise(Youth_Employment = mean(employ
 kable(table2, caption = "Average Youth Employment and Unemployment Rates Per Region", col.names = c("Region", "Youth Employment (%)", "Youth Unemployment (%)"))
 ```
 
->>>>>>> haris_muhammadzai
