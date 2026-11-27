@@ -60,8 +60,26 @@ The A4 section looks at how jobs move with the wider economy, including the shoc
 
 <!-- Write ~125 words here. Refer to Figure \@ref(fig:a4-fig1) and Table \@ref(tab:a4-tab1). -->
 
-```{r a4-fig1, echo = FALSE, fig.cap = "CAPTION FOR FIGURE 1"}
-# Figure 1: employment rate over time, e.g. median by year or by region (2010-2023)
+```{r a4-fig1, echo = FALSE, fig.width = 8, fig.height = 5, fig.cap = "Employment rates changed little for a decade, fell in 2020 and mostly bounced back by 2023. Line: median employment-to-population ratio (15+) across countries in each region; band: middle 50% of countries; shaded bar: 2020. Source: World Bank WDI (ILO modelled estimates)."}
+trend <- jobs_a4 %>%
+  filter(!is.na(employment)) %>%
+  group_by(region_short, year) %>%
+  summarise(median = median(employment),
+            p25 = quantile(employment, 0.25),
+            p75 = quantile(employment, 0.75),
+            .groups = "drop")
+
+ggplot(trend, aes(x = year)) +
+  annotate("rect", xmin = 2019.5, xmax = 2020.5, ymin = -Inf, ymax = Inf,
+           fill = "grey93") +
+  geom_ribbon(aes(ymin = p25, ymax = p75), fill = "steelblue", alpha = 0.25) +
+  geom_line(aes(y = median), colour = "steelblue4", linewidth = 0.8) +
+  facet_wrap(~ region_short, ncol = 3) +
+  scale_x_continuous(breaks = c(2010, 2015, 2020)) +
+  labs(x = NULL, y = "Employment rate (% of population 15+)") +
+  theme_minimal() +
+  theme(panel.grid.minor = element_blank(),
+        panel.grid.major.x = element_blank())
 ```
 
 ```{r a4-tab1, echo = FALSE}
