@@ -1,1 +1,137 @@
-# A4
+# Jobs and the economy {#jobs-economy}
+
+```{r a4-setup, include = FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(knitr)
+
+jobs <- read.csv("jobs_developing_2010_2023.csv")
+
+# Year-on-year change in the employment rate (percentage points) within each country,
+# so it can be compared with GDP growth in the same year. The first year of each
+# country (2010) has no previous year and is therefore NA.
+jobs_a4 <- jobs %>%
+  arrange(country, year) %>%
+  group_by(country) %>%
+  mutate(employment_change = employment - lag(employment)) %>%
+  ungroup()
+
+# Shorter region labels for figures and tables.
+jobs_a4 <- jobs_a4 %>%
+  mutate(region_short = recode(region,
+    "Middle East, North Africa, Afghanistan & Pakistan" = "Middle East & North Africa"))
+
+# RQ1: one row per country with its employment rate in 2019, 2020 and 2023.
+# Sudan, Ukraine and West Bank and Gaza have no 2022/2023 value (conflict), so they
+# drop out of the recovery comparison (121 of 124 countries remain).
+covid <- jobs_a4 %>%
+  filter(year %in% c(2019, 2020, 2023)) %>%
+  select(country, region_short, year, employment) %>%
+  pivot_wider(names_from = year, values_from = employment, names_prefix = "y") %>%
+  mutate(drop_2020 = y2020 - y2019,
+         change_2023 = y2023 - y2019,
+         recovered = change_2023 >= 0)
+
+n_recovered <- sum(covid$recovered, na.rm = TRUE)
+n_covid     <- sum(!is.na(covid$recovered))
+
+# RQ2: country-years with both GDP growth and an employment change (2011-2023),
+# grouped into the pre-COVID years, the COVID shock, the rebound and after.
+growth <- jobs_a4 %>%
+  filter(!is.na(employment_change), !is.na(gdp_growth)) %>%
+  mutate(period = case_when(
+    year <= 2019 ~ "2011-2019",
+    year == 2020 ~ "2020",
+    year == 2021 ~ "2021",
+    TRUE         ~ "2022-2023"))
+
+# A few extreme GDP growth values (e.g. Libya, -50% to +87%) would squash the
+# figure, so the x-axis is limited to -25%..+25%. These points stay in the table.
+x_limit   <- 25
+n_outside <- sum(abs(growth$gdp_growth) > x_limit)
+```
+
+The A4 section looks at how jobs move with the wider economy, including the shock of COVID-19. This section is undertaken by Trang Nguyen.
+
+## How did COVID-19 affect employment, and which regions had recovered by 2023? {#a4-rq1}
+
+**Research Question 1:** How did COVID-19 affect the employment rate in developing countries, and which regions had recovered their pre-COVID level by 2023?
+
+Figure \@ref(fig:a4-fig1) shows that median employment rates moved by less than 4 percentage points in any region between 2010 and 2019, then dropped in 2020. Across all countries, the median rate fell from 56.5% to 53.3%. Latin America & Caribbean was hit hardest: its median country lost 4.4 percentage points (Table \@ref(tab:a4-tab1)). By 2023 the median rate (56.8%) was back above its 2019 level, but this hides an uneven recovery. Only `r n_recovered` of `r n_covid` countries (`r round(100 * n_recovered / n_covid)`%) were at or above their own 2019 rate. Europe & Central Asia recovered best (75% of countries), while East Asia & Pacific (33%) and Sub-Saharan Africa (44%) lagged behind. South Asia has only 6 countries, so its figures should be read with caution.
+
+```{r a4-fig1, echo = FALSE, fig.width = 8, fig.height = 5, fig.cap = "Employment rates changed little for a decade, fell in 2020 and mostly bounced back by 2023. Line: median employment-to-population ratio (15+) across countries in each region; band: middle 50% of countries; shaded bar: 2020. Source: World Bank WDI (ILO modelled estimates)."}
+trend <- jobs_a4 %>%
+  filter(!is.na(employment)) %>%
+  group_by(region_short, year) %>%
+  summarise(median = median(employment),
+            p25 = quantile(employment, 0.25),
+            p75 = quantile(employment, 0.75),
+            .groups = "drop")
+
+ggplot(trend, aes(x = year)) +
+  annotate("rect", xmin = 2019.5, xmax = 2020.5, ymin = -Inf, ymax = Inf,
+           fill = "grey93") +
+  geom_ribbon(aes(ymin = p25, ymax = p75), fill = "steelblue", alpha = 0.25) +
+  geom_line(aes(y = median), colour = "steelblue4", linewidth = 0.8) +
+  facet_wrap(~ region_short, ncol = 3) +
+  scale_x_continuous(breaks = c(2010, 2015, 2020)) +
+  labs(x = NULL, y = "Employment rate (% of population 15+)") +
+  theme_minimal() +
+  theme(panel.grid.minor = element_blank(),
+        panel.grid.major.x = element_blank())
+```
+
+```{r a4-tab1, echo = FALSE}
+table_a4_1 <- covid %>%
+  filter(!is.na(recovered)) %>%
+  group_by(region_short) %>%
+  summarise(n = n(),
+            m2019 = median(y2019),
+            m2020 = median(y2020),
+            m2023 = median(y2023),
+            drop = median(drop_2020),
+            rec = 100 * mean(recovered)) %>%
+  arrange(drop)
+
+kable(table_a4_1, digits = 1,
+      caption = "COVID-19 shock and recovery by region: median employment rate (%) in 2019, 2020 and 2023, median change 2019-2020 (percentage points) and share of countries back at or above their 2019 rate by 2023",
+      col.names = c("Region", "Countries", "2019", "2020", "2023",
+                    "Change 2019-20 (pts)", "Recovered by 2023 (%)"))
+```
+
+## Does faster GDP growth go with rising employment? {#a4-rq2}
+
+**Research Question 2:** How closely does the change in employment follow GDP growth, and does this relationship differ between normal years and the COVID-19 period?
+
+Figure \@ref(fig:a4-fig2) compares each country's GDP growth with the change in its employment rate in the same year. In normal years (2011-2019) the two are almost unrelated. The correlation is 0.09, and one extra percentage point of growth goes with just 0.02 points more employment (Table \@ref(tab:a4-tab2)). In 2020, however, the link became clear (correlation 0.53): countries whose economies shrank more also lost more jobs. The relationship weakened again in 2021 (0.37) and 2022-2023 (0.28). This suggests that in developing economies employment responds to large shocks rather than to ordinary ups and downs in growth, possibly because farming and informal work absorb workers in normal times. Two caveats apply. Correlation does not show causation, and the ILO estimates are partly modelled from economic data, which may smooth year-to-year changes.
+
+```{r a4-fig2, echo = FALSE, fig.width = 8, fig.height = 5, fig.cap = paste0("Employment followed GDP growth closely only during the COVID-19 shock. Each point is one country in one year; line: linear fit. The x-axis is limited to -25% to +25% (", n_outside, " extreme points not shown, all kept in Table \\@ref(tab:a4-tab2)). Source: World Bank WDI.")}
+ggplot(growth, aes(x = gdp_growth, y = employment_change)) +
+  geom_hline(yintercept = 0, colour = "grey60") +
+  geom_vline(xintercept = 0, colour = "grey60") +
+  geom_point(alpha = 0.35, size = 1.2, colour = "steelblue4") +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE,
+              colour = "darkorange3", linewidth = 0.8) +
+  facet_wrap(~ period, ncol = 4) +
+  coord_cartesian(xlim = c(-x_limit, x_limit)) +
+  labs(x = "GDP growth (% per year)",
+       y = "Change in employment rate (pts)") +
+  theme_minimal() +
+  theme(panel.grid.minor = element_blank())
+```
+
+```{r a4-tab2, echo = FALSE}
+table_a4_2 <- growth %>%
+  group_by(period) %>%
+  summarise(n = n(),
+            med_growth = median(gdp_growth),
+            med_change = median(employment_change),
+            r = cor(gdp_growth, employment_change),
+            slope = coef(lm(employment_change ~ gdp_growth))[2])
+
+kable(table_a4_2, digits = 2,
+      caption = "GDP growth and employment change by period: number of country-years, medians, Pearson correlation and slope (change in employment rate, in points, per 1 percentage point of GDP growth)",
+      col.names = c("Period", "Country-years", "Median GDP growth (%)",
+                    "Median employment change (pts)", "Correlation", "Slope"))
+```
