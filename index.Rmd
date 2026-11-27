@@ -11,6 +11,12 @@ papersize: a4
 geometry: margin=2cm
 header-includes:
   - \usepackage{float}
+  - \floatplacement{figure}{H}
+  - \floatplacement{table}{H}
+  - \usepackage{titlesec}
+  - \titleclass{\chapter}{straight}
+  - \titleformat{\chapter}{\normalfont\LARGE\bfseries}{\thechapter}{0.6em}{}
+  - \titlespacing*{\chapter}{0pt}{24pt}{12pt}
   - \usepackage{fvextra}
   - \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
 bibliography: references.bib
