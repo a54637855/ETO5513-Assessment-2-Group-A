@@ -1,10 +1,18 @@
 ---
 title: "ETO5513 Assessment 2 Group A"
+subtitle: "Jobs in Developing Economies: Employment Rates, 2010-2023"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
 site: bookdown::bookdown_site
 documentclass: book
+classoption: openany
 bibliography: references.bib
 link-citations: yes
 ---
+
+```{r setup, include = FALSE}
+# Applies to every chapter: hide package start-up messages and warnings in the report.
+knitr::opts_chunk$set(message = FALSE, warning = FALSE)
+```
 
 # Introduction {-}
 
