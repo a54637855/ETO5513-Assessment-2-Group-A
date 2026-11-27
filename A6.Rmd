@@ -1,5 +1,9 @@
 # Conclusion and References
 
+## Women at Work
+
+The median women's employment rate was at 46%. Individual regions did not show significant changes across the time period, however low and low-middle income countries tended to have higher employment rates. Men tended to have a higher employment rate, with the median difference to women being at 16%. Sub-Saharan Africa consistently displayed the highest women's employment rate and lowest gap when compared to the men's employment rate.    
+
 ## Jobs and the economy
 
 COVID-19 was the only major shock to employment between 2010 and 2023 (Section \@ref(jobs-economy)). By 2023 the median rate was back above its pre-COVID level, but only 46% of countries had fully recovered. Employment barely followed GDP growth in normal years and only tracked it closely in 2020. As the data are ILO modelled estimates and the results are correlations, these findings should be read with caution.
