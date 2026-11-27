@@ -2,8 +2,12 @@
 title: "ETO5513 Assessment 2 Group A"
 site: bookdown::bookdown_site
 documentclass: book
+bibliography: references.bib
+link-citations: yes
 ---
 
 # Introduction {-}
 
 This is for the introduction, followed by the individual parts
+
+Section \@ref(jobs-economy) looks at how jobs move with the wider economy. It asks how COVID-19 affected employment and which regions had recovered by 2023, and whether faster GDP growth goes with rising employment.
