@@ -102,11 +102,9 @@ kable(table_a4_1, digits = 1,
 
 ## Does faster GDP growth go with rising employment? {#a4-rq2}
 
-**Research Question 2:** Is faster GDP growth associated with a rise in the employment rate?
+**Research Question 2:** How closely does the change in employment follow GDP growth, and does this relationship differ between normal years and the COVID-19 period?
 
-<!-- Write ~125 words here. Refer to Figure \@ref(fig:a4-fig2) and Table \@ref(tab:a4-tab2).
-     Use jobs_a4$employment_change (change in percentage points from the previous year)
-     against gdp_growth. Consider showing 2020-21 separately. Correlation is not causation. -->
+Figure \@ref(fig:a4-fig2) compares each country's GDP growth with the change in its employment rate in the same year. In normal years (2011-2019) the two are almost unrelated. The correlation is 0.09, and one extra percentage point of growth goes with just 0.02 points more employment (Table \@ref(tab:a4-tab2)). In 2020, however, the link became clear (correlation 0.53): countries whose economies shrank more also lost more jobs. The relationship weakened again in 2021 (0.37) and 2022-2023 (0.28). This suggests that in developing economies employment responds to large shocks rather than to ordinary ups and downs in growth, possibly because farming and informal work absorb workers in normal times. Two caveats apply. Correlation does not show causation, and the ILO estimates are partly modelled from economic data, which may smooth year-to-year changes.
 
 ```{r a4-fig2, echo = FALSE, fig.width = 8, fig.height = 5, fig.cap = paste0("Employment followed GDP growth closely only during the COVID-19 shock. Each point is one country in one year; line: linear fit. The x-axis is limited to -25% to +25% (", n_outside, " extreme points not shown, all kept in Table 2). Source: World Bank WDI.")}
 ggplot(growth, aes(x = gdp_growth, y = employment_change)) +
