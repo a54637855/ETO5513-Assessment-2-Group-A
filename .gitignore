@@ -53,3 +53,7 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+
+# bookdown output (rebuilt from the Rmd files, not tracked)
+_book/
+_bookdown_files/
