@@ -2,18 +2,54 @@
 
 ```{r a4-setup, include = FALSE}
 library(dplyr)
+library(tidyr)
 library(ggplot2)
 library(knitr)
 
 jobs <- read.csv("jobs_developing_2010_2023.csv")
 
-# Year-on-year change in the employment rate (percentage points), within each country.
-# Used to compare employment with GDP growth in the same year.
+# Year-on-year change in the employment rate (percentage points) within each country,
+# so it can be compared with GDP growth in the same year. The first year of each
+# country (2010) has no previous year and is therefore NA.
 jobs_a4 <- jobs %>%
   arrange(country, year) %>%
   group_by(country) %>%
   mutate(employment_change = employment - lag(employment)) %>%
   ungroup()
+
+# Shorter region labels for figures and tables.
+jobs_a4 <- jobs_a4 %>%
+  mutate(region_short = recode(region,
+    "Middle East, North Africa, Afghanistan & Pakistan" = "Middle East & North Africa"))
+
+# RQ1: one row per country with its employment rate in 2019, 2020 and 2023.
+# Sudan, Ukraine and West Bank and Gaza have no 2022/2023 value (conflict), so they
+# drop out of the recovery comparison (121 of 124 countries remain).
+covid <- jobs_a4 %>%
+  filter(year %in% c(2019, 2020, 2023)) %>%
+  select(country, region_short, year, employment) %>%
+  pivot_wider(names_from = year, values_from = employment, names_prefix = "y") %>%
+  mutate(drop_2020 = y2020 - y2019,
+         change_2023 = y2023 - y2019,
+         recovered = change_2023 >= 0)
+
+n_recovered <- sum(covid$recovered, na.rm = TRUE)
+n_covid     <- sum(!is.na(covid$recovered))
+
+# RQ2: country-years with both GDP growth and an employment change (2011-2023),
+# grouped into the pre-COVID years, the COVID shock, the rebound and after.
+growth <- jobs_a4 %>%
+  filter(!is.na(employment_change), !is.na(gdp_growth)) %>%
+  mutate(period = case_when(
+    year <= 2019 ~ "2011-2019",
+    year == 2020 ~ "2020",
+    year == 2021 ~ "2021",
+    TRUE         ~ "2022-2023"))
+
+# A few extreme GDP growth values (e.g. Libya, -50% to +87%) would squash the
+# figure, so the x-axis is limited to -25%..+25%. These points stay in the table.
+x_limit   <- 25
+n_outside <- sum(abs(growth$gdp_growth) > x_limit)
 ```
 
 The A4 section looks at how jobs move with the wider economy, including the shock of COVID-19. This section is undertaken by Trang Nguyen.
