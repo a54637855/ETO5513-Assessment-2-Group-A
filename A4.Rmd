@@ -94,10 +94,10 @@ table_a4_1 <- covid %>%
             rec = 100 * mean(recovered)) %>%
   arrange(drop)
 
-kable(table_a4_1, digits = 1,
-      caption = "COVID-19 shock and recovery by region: median employment rate (%) in 2019, 2020 and 2023, median change 2019-2020 (percentage points) and share of countries back at or above their 2019 rate by 2023",
+kable(table_a4_1, digits = 1, booktabs = TRUE,
+      caption = "COVID-19 shock and recovery by region: median employment rate in 2019, 2020 and 2023 (per cent of population 15+), median change 2019-2020 (percentage points) and share of countries back at or above their 2019 rate by 2023",
       col.names = c("Region", "Countries", "2019", "2020", "2023",
-                    "Change 2019-20 (pts)", "Recovered by 2023 (%)"))
+                    "Change (pts)", "Recovered (%)"))
 ```
 
 ## Does faster GDP growth go with rising employment? {#a4-rq2}
@@ -130,8 +130,8 @@ table_a4_2 <- growth %>%
             r = cor(gdp_growth, employment_change),
             slope = coef(lm(employment_change ~ gdp_growth))[2])
 
-kable(table_a4_2, digits = 2,
+kable(table_a4_2, digits = 2, booktabs = TRUE,
       caption = "GDP growth and employment change by period: number of country-years, medians, Pearson correlation and slope (change in employment rate, in points, per 1 percentage point of GDP growth)",
-      col.names = c("Period", "Country-years", "Median GDP growth (%)",
-                    "Median employment change (pts)", "Correlation", "Slope"))
+      col.names = c("Period", "Country-years", "GDP growth (%)",
+                    "Employment change (pts)", "Correlation", "Slope"))
 ```
