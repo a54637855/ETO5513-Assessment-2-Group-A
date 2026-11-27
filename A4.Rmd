@@ -54,11 +54,11 @@ n_outside <- sum(abs(growth$gdp_growth) > x_limit)
 
 The A4 section looks at how jobs move with the wider economy, including the shock of COVID-19. This section is undertaken by Trang Nguyen.
 
-## How did COVID-19 affect employment, and which countries had recovered by 2023? {#a4-rq1}
+## How did COVID-19 affect employment, and which regions had recovered by 2023? {#a4-rq1}
 
-**Research Question 1:** How did COVID-19 affect the employment rate in developing countries, and which countries had recovered their pre-COVID level by 2023?
+**Research Question 1:** How did COVID-19 affect the employment rate in developing countries, and which regions had recovered their pre-COVID level by 2023?
 
-<!-- Write ~125 words here. Refer to Figure \@ref(fig:a4-fig1) and Table \@ref(tab:a4-tab1). -->
+Figure \@ref(fig:a4-fig1) shows that median employment rates moved by less than 4 percentage points in any region between 2010 and 2019, then dropped in 2020. Across all countries, the median rate fell from 56.5% to 53.3%. Latin America & Caribbean was hit hardest: its median country lost 4.4 percentage points (Table \@ref(tab:a4-tab1)). By 2023 the median rate (56.8%) was back above its 2019 level, but this hides an uneven recovery. Only `r n_recovered` of `r n_covid` countries (`r round(100 * n_recovered / n_covid)`%) were at or above their own 2019 rate. Europe & Central Asia recovered best (75% of countries), while East Asia & Pacific (33%) and Sub-Saharan Africa (44%) lagged behind. South Asia has only 6 countries, so its figures should be read with caution.
 
 ```{r a4-fig1, echo = FALSE, fig.width = 8, fig.height = 5, fig.cap = "Employment rates changed little for a decade, fell in 2020 and mostly bounced back by 2023. Line: median employment-to-population ratio (15+) across countries in each region; band: middle 50% of countries; shaded bar: 2020. Source: World Bank WDI (ILO modelled estimates)."}
 trend <- jobs_a4 %>%
