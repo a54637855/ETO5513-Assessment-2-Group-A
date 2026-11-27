@@ -4,6 +4,8 @@
 library(dplyr)
 library(knitr)
 library(ggplot2)
+library(kableExtra)
+library(tidyverse)
 jobs <- read.csv("jobs_developing_2010_2023.csv")
 ```
 
@@ -13,34 +15,49 @@ The A2 section will focus on youth employment, investigating key trends and issu
 
 **Research Question 2:** Which geographical regions (Europe, Middle East, etc) have the highest and lowest youth employment and unemployment rates?
 
-```{r}
+```{r, echo= FALSE}
 table1 <- jobs %>%
-filter(year %in% c(2010, 2015, 2019, 2020, 2023)) %>%
-group_by(year) %>%
-summarise(Youth_Employment = mean(employment_youth, na.rm = TRUE), Youth_Unemployment = mean(unemp_youth, na.rm = TRUE)
+  filter(year %in% c(2010, 2015, 2019, 2020, 2023)) %>%
+  group_by(year) %>%
+  summarise(
+    Youth_Employment = mean(employment_youth, na.rm = TRUE),
+    Youth_Unemployment = mean(unemp_youth, na.rm = TRUE)
   ) %>%
   mutate(
-  Youth_Employment = round(Youth_Employment, 2),
-  Youth_Unemployment = round(Youth_Unemployment, 2)
+    Youth_Employment = round(Youth_Employment, 2),
+    Youth_Unemployment = round(Youth_Unemployment, 2)
   )
 
 kable(
   table1,
   caption = "Average Youth Employment and Unemployment Rates",
   col.names = c("Year", "Youth Employment (%)", "Youth Unemployment (%)")
-)
+) %>%
+  kableExtra::kable_styling(position = "left")
 ```
+
 
 
 **Research Question 2:** Which geographical regions (Europe, Middle East, etc) have the highest and lowest youth employment and unemployment rates?
 
-```{r}
+```{r, echo=FALSE}
 table2 <- jobs %>% group_by(region) %>% summarise(Youth_Employment = mean(employment_youth, na.rm = TRUE), Youth_Unemployment = mean(unemp_youth, na.rm = TRUE)) %>% mutate(Youth_Employment = round(Youth_Employment, 2), Youth_Unemployment = round(Youth_Unemployment, 2)) %>% arrange(desc(Youth_Employment))
 
-kable(table2, caption = "Average Youth Employment and Unemployment Rates Per Region", col.names = c("Region", "Youth Employment (%)", "Youth Unemployment (%)"))
+kable(
+  table2,
+  caption = "Average Youth Employment and Unemployment Rates Per Region",
+  col.names = c("Region", "Youth Employment (%)", "Youth Unemployment (%)"),
+  booktabs = TRUE
+) %>%
+  kableExtra::kable_styling(
+    position = "left",
+    full_width = FALSE,
+    font_size = 9
+  )
 ```
 
-```{r}
+```{r, echo= FALSE, fig.align='left', out.width='70%', fig.cap="Average Youth Employment Rate by Geographical Region"}
+
 regional_data <- jobs %>%
   group_by(region) %>%
   summarise(
@@ -59,6 +76,14 @@ ggplot(regional_data,
     y = "Geographical Region",
     fill = "Region"
   ) +
+  scale_y_discrete(labels = c(
+    "East Asia & Pacific" = "E. Asia & Pacific",
+    "Europe & Central Asia" = "Europe & C. Asia.",
+    "Latin America & Caribbean" = "L. America & Carribean",
+    "Middle East, North Africa, Afghanistan & Pakistan" = "MENA, Afg, Pak",
+    "South Asia" = "S. Asia",
+    "Sub-Saharan Africa" = "SS. Africa"
+  )) +
   theme_minimal() +
   theme(legend.position = "none")
 
