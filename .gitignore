@@ -57,3 +57,6 @@ src/*.dll
 # bookdown output (rebuilt from the Rmd files, not tracked)
 _book/
 _bookdown_files/
+# knitted single-file output and LaTeX logs
+/*.html
+*.log
