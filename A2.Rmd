@@ -3,6 +3,7 @@
 ```{r, include = FALSE}
 library(dplyr)
 library(knitr)
+library(ggplot2)
 jobs <- read.csv("jobs_developing_2010_2023.csv")
 ```
 
@@ -36,5 +37,29 @@ kable(
 table2 <- jobs %>% group_by(region) %>% summarise(Youth_Employment = mean(employment_youth, na.rm = TRUE), Youth_Unemployment = mean(unemp_youth, na.rm = TRUE)) %>% mutate(Youth_Employment = round(Youth_Employment, 2), Youth_Unemployment = round(Youth_Unemployment, 2)) %>% arrange(desc(Youth_Employment))
 
 kable(table2, caption = "Average Youth Employment and Unemployment Rates Per Region", col.names = c("Region", "Youth Employment (%)", "Youth Unemployment (%)"))
+```
+
+```{r}
+regional_data <- jobs %>%
+  group_by(region) %>%
+  summarise(
+    Youth_Employment = mean(employment_youth, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+ggplot(regional_data,
+       aes(x = Youth_Employment,
+           y = reorder(region, Youth_Employment),
+           fill = region)) +
+  geom_col() +
+  labs(
+    title = "Average Youth Employment Rate by Region",
+    x = "Average Youth Employment Rate (%)",
+    y = "Geographical Region",
+    fill = "Region"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
 ```
 
