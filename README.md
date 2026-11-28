@@ -8,8 +8,8 @@ How many people in developing economies have jobs, who is left out, and how do j
 ## Sections and authors
 | Section | Topic | Author | Branch |
 |---|---|---|---|
-| Introduction | Background and research questions | [name] | `A1` |
-| A1 | Women at work | [name] | `A1` |
+| Introduction | Background and research questions | a54637855 | `A1-fixes-and-introduction` |
+| A1 | Women at work | a54637855 | `A1` |
 | A2 | Youth and employment | Haris Muhammadzai | `haris_muhammadzai` |
 | A3 | [topic] | [name] | [branch] |
 | A4 | Jobs and the economy | Trang Nguyen | `trang_nguyen` |
