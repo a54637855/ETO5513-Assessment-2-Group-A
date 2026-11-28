@@ -6,14 +6,22 @@ library(knitr)
 library(ggplot2)
 library(kableExtra)
 library(tidyverse)
+
 jobs <- read.csv("jobs_developing_2010_2023.csv")
+
+knitr::opts_chunk$set(
+  fig.pos = "H",
+  hold_position = TRUE
+) 
 ```
 
 The A2 section will focus on youth employment, investigating key trends and issues affecting young people, this will be undertaken by Haris Muhammadzai. 
 
+## How have youth employment and unemployment rates changed over time? {#a2-rq1}
+
 **Research Question 1:** How has youth employment and unemployment rates changed across different countries over time?
 
-```{r, echo= FALSE}
+```{r, echo= FALSE, hold_position=TRUE}
 table1 <- jobs %>%
   filter(year %in% c(2010, 2015, 2019, 2020, 2023)) %>%
   group_by(year) %>%
@@ -31,7 +39,10 @@ kable(
   caption = "Average Youth Employment and Unemployment Rates",
   col.names = c("Year", "Youth Employment (%)", "Youth Unemployment (%)")
 ) %>%
-  kableExtra::kable_styling(position = "left")
+  kableExtra::kable_styling(
+  position = "left",
+  latex_options = "HOLD_position"
+)
 ```
 
 ```{r, fig.align='left', out.width='80%', fig.cap="Youth Employment and Unemployment Trends Across Countries (2010–2023)", echo=FALSE}
@@ -77,11 +88,11 @@ ggplot(yearly_data,
   )
 ```
 
-
+## Youth employment and unemployment rates per geographical region?
 
 **Research Question 2:** Which geographical regions (Europe, Middle East, etc) have the highest and lowest youth employment and unemployment rates? 
 
-```{r, echo=FALSE}
+```{r, echo=FALSE, hold_position=TRUE}
 table2 <- jobs %>% group_by(region) %>% summarise(Youth_Employment = mean(employment_youth, na.rm = TRUE), Youth_Unemployment = mean(unemp_youth, na.rm = TRUE)) %>% mutate(Youth_Employment = round(Youth_Employment, 2), Youth_Unemployment = round(Youth_Unemployment, 2)) %>% arrange(desc(Youth_Employment))
 
 kable(
@@ -90,11 +101,15 @@ kable(
   col.names = c("Region", "Youth Employment (%)", "Youth Unemployment (%)"),
   booktabs = TRUE
 ) %>%
+
   kableExtra::kable_styling(
-    position = "left",
-    full_width = FALSE,
-    font_size = 9
-  )
+  position = "left",
+  full_width = FALSE,
+  font_size = 9,
+  latex_options = "HOLD_position"
+)
+
+
 ```
 
 ```{r, echo= FALSE, fig.align='left', out.width='70%', fig.cap="Average Youth Employment Rate by Geographical Region"}
@@ -129,4 +144,3 @@ ggplot(regional_data,
   theme(legend.position = "none")
 
 ```
-
