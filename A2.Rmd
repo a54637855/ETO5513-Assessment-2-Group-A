@@ -1,4 +1,4 @@
-# Youth and employment
+# Youth and Employment
 
 ```{r, include = FALSE}
 library(dplyr)
@@ -15,33 +15,30 @@ knitr::opts_chunk$set(
 ) 
 ```
 
-The A2 section will focus on youth employment, investigating key trends and issues affecting young people, this will be undertaken by Haris Muhammadzai. 
+The A2 section will focus on youth employment, investigating key trends and issues affecting young people using World Bank Data [@worldbank2026wdi], this will be undertaken by Haris Muhammadzai. 
 
-## How have youth employment and unemployment rates changed over time? {#a2-rq1}
+## How has youth employment and unemployment rates changed over time, between 2010-2023? {#a2-rq1}
 
 **Research Question 1:** How has youth employment and unemployment rates changed across different countries over time?
 
-```{r, echo= FALSE, hold_position=TRUE}
+Table \@ref(tab:a2-table1) presents the average youth employment and unemployment rates across the selected years.
+
+```{r a2-table1, echo= FALSE, hold_position=TRUE}
+
 table1 <- jobs %>%
   filter(year %in% c(2010, 2015, 2019, 2020, 2023)) %>%
   group_by(year) %>%
   summarise(
-    Youth_Employment = mean(employment_youth, na.rm = TRUE),
-    Youth_Unemployment = mean(unemp_youth, na.rm = TRUE)
-  ) %>%
-  mutate(
-    Youth_Employment = round(Youth_Employment, 2),
-    Youth_Unemployment = round(Youth_Unemployment, 2)
+    Youth_Employment = round(mean(employment_youth, na.rm = TRUE), 2),
+    Youth_Unemployment = round(mean(unemp_youth, na.rm = TRUE), 2),
+    .groups = "drop"
   )
 
-kable(
+knitr::kable(
   table1,
+  format = "pipe",
   caption = "Average Youth Employment and Unemployment Rates",
   col.names = c("Year", "Youth Employment (%)", "Youth Unemployment (%)")
-) %>%
-  kableExtra::kable_styling(
-  position = "left",
-  latex_options = "HOLD_position"
 )
 ```
 
@@ -93,23 +90,30 @@ ggplot(yearly_data,
 **Research Question 2:** Which geographical regions (Europe, Middle East, etc) have the highest and lowest youth employment and unemployment rates? 
 
 ```{r, echo=FALSE, hold_position=TRUE}
-table2 <- jobs %>% group_by(region) %>% summarise(Youth_Employment = mean(employment_youth, na.rm = TRUE), Youth_Unemployment = mean(unemp_youth, na.rm = TRUE)) %>% mutate(Youth_Employment = round(Youth_Employment, 2), Youth_Unemployment = round(Youth_Unemployment, 2)) %>% arrange(desc(Youth_Employment))
 
-kable(
+table2 <- jobs %>%
+  group_by(region) %>%
+  summarise(
+    Youth_Employment = mean(employment_youth, na.rm = TRUE),
+    Youth_Unemployment = mean(unemp_youth, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    Youth_Employment = round(Youth_Employment, 2),
+    Youth_Unemployment = round(Youth_Unemployment, 2)
+  ) %>%
+  arrange(desc(Youth_Employment))
+
+knitr::kable(
   table2,
-  caption = "Average Youth Employment and Unemployment Rates Per Region",
-  col.names = c("Region", "Youth Employment (%)", "Youth Unemployment (%)"),
-  booktabs = TRUE
-) %>%
-
-  kableExtra::kable_styling(
-  position = "left",
-  full_width = FALSE,
-  font_size = 9,
-  latex_options = "HOLD_position"
+  format = "pipe",
+  caption = "Average Youth Employment and Unemployment Rates Per Region (\\#tab:a2-table2)",
+  col.names = c(
+    "Region",
+    "Youth Employment (%)",
+    "Youth Unemployment (%)"
+  )
 )
-
-
 ```
 
 ```{r, echo= FALSE, fig.align='left', out.width='70%', fig.cap="Average Youth Employment Rate by Geographical Region"}
