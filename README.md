@@ -37,7 +37,7 @@ The built report goes to `_book/`, which is not tracked by Git.
 1. Install R and RStudio.
 2. Install the R packages and a LaTeX distribution (needed once for the PDF):
    ```r
-   install.packages(c("bookdown", "rmarkdown", "knitr", "dplyr", "tidyr", "ggplot2", "tinytex"))
+   install.packages(c("bookdown", "rmarkdown", "knitr", "tidyverse", "tinytex"))
    tinytex::install_tinytex()
    ```
 3. Clone the repository and open `ETO5513-Assessment-2-Group-A.Rproj` in RStudio.
