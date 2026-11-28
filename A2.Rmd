@@ -37,16 +37,14 @@ table1 <- jobs %>%
 knitr::kable(
   table1,
   format = "pipe",
-  caption = "Average Youth Employment and Unemployment Rates",
+  caption = "Average Youth Employment (%) and Youth Unemployment (%) Rates across selected years (2010, 2015, 2019, 2020, 2023).",
   col.names = c("Year", "Youth Employment (%)", "Youth Unemployment (%)")
 )
 ```
 
-Furthermore, Figure \@ref(fig:a2-figure1) illustrates 
+Furthermore, Figure \@ref(fig:a2-figure1) illustrates average youth employment and youth unemployment rates over time. We can see that youth employment rates were decreasing till COVID accelerated the decrease to 33.07% in 2020. Likewise, average youth unemployment was consistent till COVID accelerated the increase to 19.06% in 2020. The results demonstrate that COVID was a major shock towards employment worldwide with its impact seen on youth employment as well [@COVID2025impact]. 
 
-Furthermore, Figure \@ref(fig:a2-figure1) illustrates the dip in youth employment in 2020. This shows that COVID was a major shock towards employment and its impact can be seen on youth employment as well [@COVID2025impact]. 
-
-```{r a2-figure1, fig.align='left', out.width='80%', fig.cap="Youth Employment and Unemployment Trends Across Countries (2010–2023)", echo=FALSE}
+```{r a2-figure1, fig.align='left', out.width='80%', fig.cap="Average Youth Employment (%) and Youth Unemployment (%) rates across time (2010-2023)", echo=FALSE}
 
 yearly_data <- jobs %>%
   group_by(year) %>%
@@ -93,7 +91,7 @@ ggplot(yearly_data,
 
 **Research Question 2:** Which geographical regions (Europe, Middle East, etc) have the highest and lowest youth employment and unemployment rates? 
 
-Table \@ref(tab:a2-table2) shows youth employment and unemployment rates per region. East Asia & the Pacific was the region with both the highest youth employment and lowest youth unemployment rates. Latin America & the Caribbean had the second highest youth employment rate whilst, Europe & Central Asia had the lowest youth employment but the highest youth unemployment rates. 
+Table \@ref(tab:a2-table2) shows youth employment and unemployment rates per region. East Asia & the Pacific had the highest youth employment (43.91%) and lowest youth unemployment (8.20%) rates. Latin America & Caribbean (38.90%), Sub-Saharan Africa (29.89%) had similar employment rates. Middle East, North Africa, Afghanistan and Pakistan had the highest youth unemployment rate (31.06%).
 
 ```{r a2-table2, echo=FALSE, hold_position=TRUE}
 
@@ -113,7 +111,7 @@ table2 <- jobs %>%
 knitr::kable(
   table2,
   format = "pipe",
-  caption = "Average Youth Employment and Unemployment Rates Per Region",
+  caption = "Average Youth Employment (%) and Youth Unemployment (%) Rates Per Geographic Region",
   col.names = c(
     "Region",
     "Youth Employment (%)",
@@ -124,7 +122,7 @@ knitr::kable(
 
 Figure \@ref(fig:a2-fig2) further illustrates the differences in youth employment rates by each geographic region. These results indicate that geographical and societal conditions are key factors to youth employment [@laboureconomics2026].
 
-```{r a2-fig2, echo= FALSE, fig.align='left', out.width='70%', fig.cap="Average Youth Employment Rate by Geographical Region"}
+```{r a2-fig2, echo= FALSE, fig.align='left', out.width='70%', fig.cap="Average Youth Employment Rate (%) by Geographical Region. Geographic regions have been given shorter names to make the graph easier to read. E. Asia \\& Pacific = East Asia \\& Pacific. Europe \\& C. Asia = Europe \\& Central Asia. L. America \\& Carribean = Latin America \\& Carribean. MENA, AFG, PAK = Middle East, North Africa, Afghanistan \\& Pakistan. S. Asia = South Asia. SS. Africa = Sub-Saharan Africa."}
 
 regional_data <- jobs %>%
   group_by(region) %>%
@@ -148,7 +146,7 @@ ggplot(regional_data,
     "East Asia & Pacific" = "E. Asia & Pacific",
     "Europe & Central Asia" = "Europe & C. Asia.",
     "Latin America & Caribbean" = "L. America & Carribean",
-    "Middle East, North Africa, Afghanistan & Pakistan" = "MENA, Afg, Pak",
+    "Middle East, North Africa, Afghanistan & Pakistan" = "MENA, AFG, PAK",
     "South Asia" = "S. Asia",
     "Sub-Saharan Africa" = "SS. Africa"
   )) +
