@@ -37,4 +37,6 @@ This assessment seeks to provide analysis and insight on jobs and employment rat
 
 Section \@ref(a1-section) examines the topic of 'Women at Work', focusing on the changes in the womens employment rate across time, geographic region and economic income group. The difference in employment rates between men and women will also be analysed.  
 
+Section \@ref(youth-employment) investigates the topic of youth employment. The questions asked are how youth employment and youth unemployment rates have varied across the years and, how youth employment differs per geographic region. 
+
 Section \@ref(jobs-economy) looks at how jobs move with the wider economy. It asks how COVID-19 affected employment and which regions had recovered by 2023, and whether faster GDP growth goes with rising employment.
