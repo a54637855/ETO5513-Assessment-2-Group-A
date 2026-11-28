@@ -33,6 +33,8 @@ knitr::opts_chunk$set(message = FALSE, warning = FALSE)
 
 # Introduction {-}
 
-This is for the introduction, followed by the individual parts
+This assessment seeks to provide analysis and insight on jobs and employment rates in developing countries. Using World Bank data [@worldbank2026wdi] from 2010-2023, each team member will focus on a specific sub section of the wider topic. 
+
+Section \@ref(a1-section) examines the topic of 'Women at Work', focusing on the changes in the womens employment rate across time, geographic region and economic income group. The difference in employment rates between men and women will also be analysed.  
 
 Section \@ref(jobs-economy) looks at how jobs move with the wider economy. It asks how COVID-19 affected employment and which regions had recovered by 2023, and whether faster GDP growth goes with rising employment.
