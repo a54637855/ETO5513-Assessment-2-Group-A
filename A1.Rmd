@@ -1,4 +1,4 @@
-# A1- Women at Work
+# A1- Women at Work {#a1-section}
 
 This analysis focuses on the topic of 'Women at Work', using the World Bank dataset [@worldbank2026wdi]. Firstly, changes in the women's employment rate will be analysed, across time (2010-2023), location and economic income group. The difference in employment rates between men and women will also be analysed,using the same additional variables.
 ```{r section one, echo=FALSE}
