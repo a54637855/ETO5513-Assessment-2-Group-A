@@ -1,4 +1,4 @@
-# Youth and employment
+# Youth Employment
 
 ```{r, include = FALSE}
 library(dplyr)
@@ -15,37 +15,36 @@ knitr::opts_chunk$set(
 ) 
 ```
 
-The A2 section will focus on youth employment, investigating key trends and issues affecting young people, this will be undertaken by Haris Muhammadzai. 
+The A2 section of the report focuses on youth employment, investigating key trends both over time and geographic locations using World Bank Data [@worldbank2026wdi]. This section will be undertaken by Haris Muhammadzai.
 
-## How have youth employment and unemployment rates changed over time? {#a2-rq1}
+## How has youth employment and unemployment rates changed over time, between 2010-2023? {#a2-rq1}
 
-**Research Question 1:** How has youth employment and unemployment rates changed across different countries over time?
+**Research Question 1:** What are the key trends in youth employment and youth unemployment rates between the selected years (2010, 2015, 2019, 2020, 2023)?
 
-```{r, echo= FALSE, hold_position=TRUE}
+Table \@ref(tab:a2-table1) presents the average youth employment and youth unemployment (%) rates across the selected years (2010, 2015, 2019, 2023). Youth employment had a decrease from 37.11% in 2010 to 33.07% in 2020, but there was an increase in 2023 to 34.98%. Youth unemployment rates were consistent up till 2020 where there was an increase to 19.06% from 17% in 2019, however this has since fallen to 16.06% in 2023. 
+
+```{r a2-table1, echo= FALSE, hold_position=TRUE}
+
 table1 <- jobs %>%
   filter(year %in% c(2010, 2015, 2019, 2020, 2023)) %>%
   group_by(year) %>%
   summarise(
-    Youth_Employment = mean(employment_youth, na.rm = TRUE),
-    Youth_Unemployment = mean(unemp_youth, na.rm = TRUE)
-  ) %>%
-  mutate(
-    Youth_Employment = round(Youth_Employment, 2),
-    Youth_Unemployment = round(Youth_Unemployment, 2)
+    Youth_Employment = round(mean(employment_youth, na.rm = TRUE), 2),
+    Youth_Unemployment = round(mean(unemp_youth, na.rm = TRUE), 2),
+    .groups = "drop"
   )
 
-kable(
+knitr::kable(
   table1,
-  caption = "Average Youth Employment and Unemployment Rates",
+  format = "pipe",
+  caption = "Average Youth Employment (%) and Youth Unemployment (%) Rates across selected years (2010, 2015, 2019, 2020, 2023).",
   col.names = c("Year", "Youth Employment (%)", "Youth Unemployment (%)")
-) %>%
-  kableExtra::kable_styling(
-  position = "left",
-  latex_options = "HOLD_position"
 )
 ```
 
-```{r, fig.align='left', out.width='80%', fig.cap="Youth Employment and Unemployment Trends Across Countries (2010–2023)", echo=FALSE}
+Furthermore, Figure \@ref(fig:a2-figure1) illustrates average youth employment and youth unemployment rates over time. We can see that youth employment rates were decreasing till COVID accelerated the decrease to 33.07% in 2020. Likewise, average youth unemployment was consistent till COVID accelerated the increase to 19.06% in 2020. The results demonstrate that COVID was a major shock towards employment worldwide with its impact seen on youth employment as well [@COVID2025impact]. 
+
+```{r a2-figure1, fig.align='left', out.width='80%', fig.cap="Average Youth Employment (%) and Youth Unemployment (%) rates across time (2010-2023)", echo=FALSE}
 
 yearly_data <- jobs %>%
   group_by(year) %>%
@@ -92,27 +91,38 @@ ggplot(yearly_data,
 
 **Research Question 2:** Which geographical regions (Europe, Middle East, etc) have the highest and lowest youth employment and unemployment rates? 
 
-```{r, echo=FALSE, hold_position=TRUE}
-table2 <- jobs %>% group_by(region) %>% summarise(Youth_Employment = mean(employment_youth, na.rm = TRUE), Youth_Unemployment = mean(unemp_youth, na.rm = TRUE)) %>% mutate(Youth_Employment = round(Youth_Employment, 2), Youth_Unemployment = round(Youth_Unemployment, 2)) %>% arrange(desc(Youth_Employment))
+Table \@ref(tab:a2-table2) shows youth employment and unemployment rates per region. East Asia & the Pacific had the highest youth employment (43.91%) and lowest youth unemployment (8.20%) rates. Latin America & Caribbean (38.90%), Sub-Saharan Africa (29.89%) had similar employment rates. Middle East, North Africa, Afghanistan and Pakistan had the highest youth unemployment rate (31.06%).
 
-kable(
+```{r a2-table2, echo=FALSE, hold_position=TRUE}
+
+table2 <- jobs %>%
+  group_by(region) %>%
+  summarise(
+    Youth_Employment = mean(employment_youth, na.rm = TRUE),
+    Youth_Unemployment = mean(unemp_youth, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    Youth_Employment = round(Youth_Employment, 2),
+    Youth_Unemployment = round(Youth_Unemployment, 2)
+  ) %>%
+  arrange(desc(Youth_Employment))
+
+knitr::kable(
   table2,
-  caption = "Average Youth Employment and Unemployment Rates Per Region",
-  col.names = c("Region", "Youth Employment (%)", "Youth Unemployment (%)"),
-  booktabs = TRUE
-) %>%
-
-  kableExtra::kable_styling(
-  position = "left",
-  full_width = FALSE,
-  font_size = 9,
-  latex_options = "HOLD_position"
+  format = "pipe",
+  caption = "Average Youth Employment (%) and Youth Unemployment (%) Rates Per Geographic Region",
+  col.names = c(
+    "Region",
+    "Youth Employment (%)",
+    "Youth Unemployment (%)"
+  )
 )
-
-
 ```
 
-```{r, echo= FALSE, fig.align='left', out.width='70%', fig.cap="Average Youth Employment Rate by Geographical Region"}
+Figure \@ref(fig:a2-fig2) further illustrates the differences in youth employment rates by each geographic region. These results indicate that geographical and societal conditions are key factors to youth employment [@laboureconomics2026].
+
+```{r a2-fig2, echo= FALSE, fig.align='left', out.width='70%', fig.cap="Average Youth Employment Rate (%) by Geographical Region. Geographic regions have been given shorter names to make the graph easier to read. E. Asia \\& Pacific = East Asia \\& Pacific. Europe \\& C. Asia = Europe \\& Central Asia. L. America \\& Carribean = Latin America \\& Carribean. MENA, AFG, PAK = Middle East, North Africa, Afghanistan \\& Pakistan. S. Asia = South Asia. SS. Africa = Sub-Saharan Africa."}
 
 regional_data <- jobs %>%
   group_by(region) %>%
@@ -136,7 +146,7 @@ ggplot(regional_data,
     "East Asia & Pacific" = "E. Asia & Pacific",
     "Europe & Central Asia" = "Europe & C. Asia.",
     "Latin America & Caribbean" = "L. America & Carribean",
-    "Middle East, North Africa, Afghanistan & Pakistan" = "MENA, Afg, Pak",
+    "Middle East, North Africa, Afghanistan & Pakistan" = "MENA, AFG, PAK",
     "South Asia" = "S. Asia",
     "Sub-Saharan Africa" = "SS. Africa"
   )) +
@@ -144,3 +154,4 @@ ggplot(regional_data,
   theme(legend.position = "none")
 
 ```
+

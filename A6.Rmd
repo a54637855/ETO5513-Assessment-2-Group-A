@@ -7,3 +7,4 @@ The median women's employment rate was at 46%. Individual regions did not show s
 ## Jobs and the economy
 
 COVID-19 was the only major shock to employment between 2010 and 2023 (Section \@ref(jobs-economy)). By 2023 the median rate was back above its pre-COVID level, but only 46% of countries had fully recovered. Employment barely followed GDP growth in normal years and only tracked it closely in 2020. As the data are ILO modelled estimates and the results are correlations, these findings should be read with caution.
+
