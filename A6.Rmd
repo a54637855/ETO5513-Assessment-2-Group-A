@@ -2,7 +2,11 @@
 
 ## Women at Work
 
-The median women's employment rate was at 46%. Individual regions did not show significant changes across the time period, however low and low-middle income countries tended to have higher employment rates. Men tended to have a higher employment rate, with the median difference to women being at 16%. Sub-Saharan Africa consistently displayed the highest women's employment rate and lowest gap when compared to the men's employment rate.    
+The median women's employment rate was at 46%. Individual regions did not show significant changes across the time period, however low and low-middle income countries tended to have higher employment rates. Men tended to have a higher employment rate, with the median difference to women being at 16%. Sub-Saharan Africa consistently displayed the highest women's employment rate and lowest gap when compared to the men's employment rate.  
+
+## Youth Employment
+
+Youth employment decreased from 37.11% in 2010 to 33.07% in 2020, whilst youth unemployment remained the same across 2010, 2015 and 2019 but there was an increase by 2% in 2020. This shows that the changes in 2020 can be explained by COVID and youth employment rates are slowly returning back to normal. There were differences in youth employment rates across different regions. East Asia and the Pacific had the highest youth employment at 43.91% whilst also having the lowest youth unemployment rate at 8.20%. This shows that whilst COVID is one factor in youth employment, geography and societal conditions are other factors which also contribute towards accessibility to employment for young people. 
 
 ## Jobs and the economy
 
