@@ -11,7 +11,7 @@ How many people in developing economies have jobs, who is left out, and how do j
 | Introduction | Background and research questions | a54637855 | `A1-fixes-and-introduction` |
 | A1 | Women at work | a54637855 | `A1` |
 | A2 | Youth and employment | Haris Muhammadzai | `haris_muhammadzai` |
-| A3 | [topic] | [name] | [branch] |
+| A3 | Structural change and the quality of jobs | Yang Liu | `yang_liu` |
 | A4 | Jobs and the economy | Trang Nguyen | `trang_nguyen` |
 | Conclusion | Key findings and limitations | Haris Muhammadzai | `haris_muhammadzai` |
 
