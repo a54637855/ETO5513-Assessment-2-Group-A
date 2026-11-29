@@ -60,4 +60,6 @@ jobs_a3 %>%
   theme(legend.position = "bottom")
 ```
 
+The agricultural share fell in 105 of the 121 countries, and the largest falls came where agriculture employed more people in 2010 (Figure \@ref(fig:a3-fig-sector)).
+
 ## Does log income still line up with lower vulnerable employment once agriculture is held constant?
