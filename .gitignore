@@ -60,3 +60,6 @@ _bookdown_files/
 # knitted single-file output and LaTeX logs
 /*.html
 *.log
+
+# macOS folder metadata
+.DS_Store
