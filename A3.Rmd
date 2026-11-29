@@ -95,3 +95,5 @@ tibble(
     caption = "Correlations with vulnerable employment across countries, 2023"
   )
 ```
+
+Across 114 countries in 2023, higher log GDP per capita goes with less vulnerable employment (r = −0.76), but holding the agricultural share constant weakens this to −0.36 (Table \@ref(tab:a3-tab-vulnerable)). This is an association, not evidence that income causes the difference.
