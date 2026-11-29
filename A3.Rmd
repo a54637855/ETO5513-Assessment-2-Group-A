@@ -1,5 +1,5 @@
 # Structural change and the quality of jobs
 
-## Agriculture into services
+## Did employment leave agriculture for services rather than industry?
 
-## Vulnerable employment and income
+## Does log income still line up with lower vulnerable employment once agriculture is held constant?
