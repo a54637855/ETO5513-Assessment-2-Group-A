@@ -41,4 +41,6 @@ sector_change %>%
   )
 ```
 
+In every income group, the median country moved employment out of agriculture and mostly into services, while the industry share barely changed (Table \@ref(tab:a3-tab-sector)).
+
 ## Does log income still line up with lower vulnerable employment once agriculture is held constant?
