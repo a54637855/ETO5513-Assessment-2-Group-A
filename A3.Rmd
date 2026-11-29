@@ -43,4 +43,21 @@ sector_change %>%
 
 In every income group, the median country moved employment out of agriculture and mostly into services, while the industry share barely changed (Table \@ref(tab:a3-tab-sector)).
 
+```{r a3-fig-sector, echo = FALSE, fig.cap = "Agricultural employment share in 2010 against its change by 2023, one point per country", fig.width = 7, fig.height = 4.5}
+jobs_a3 %>%
+  filter(year == 2010) %>%
+  select(country, agri_2010 = emp_agri) %>%
+  inner_join(sector_change, by = "country") %>%
+  ggplot(aes(x = agri_2010, y = agri, colour = income_group)) +
+  geom_hline(yintercept = 0, colour = "grey60") +
+  geom_point(alpha = 0.8) +
+  labs(
+    x = "Agricultural share of employment, 2010 (%)",
+    y = "Change by 2023 (percentage points)",
+    colour = "Income group"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
 ## Does log income still line up with lower vulnerable employment once agriculture is held constant?
