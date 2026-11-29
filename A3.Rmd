@@ -11,4 +11,34 @@ jobs_a3 <- read.csv("jobs_developing_2010_2023.csv")
 
 ## Did employment leave agriculture for services rather than industry?
 
+```{r a3-tab-sector, echo = FALSE}
+sector_change <- jobs_a3 %>%
+  filter(year %in% c(2010, 2023)) %>%
+  select(country, income_group, year, emp_agri, emp_industry, emp_services) %>%
+  pivot_wider(names_from = year, values_from = c(emp_agri, emp_industry, emp_services)) %>%
+  transmute(
+    country, income_group,
+    agri = emp_agri_2023 - emp_agri_2010,
+    industry = emp_industry_2023 - emp_industry_2010,
+    services = emp_services_2023 - emp_services_2010
+  ) %>%
+  filter(!is.na(agri), !is.na(industry), !is.na(services))
+
+sector_change %>%
+  mutate(income_group = factor(income_group,
+    levels = c("Low income", "Lower middle income", "Upper middle income"))) %>%
+  group_by(income_group) %>%
+  summarise(
+    Countries = n(),
+    Agriculture = median(agri),
+    Industry = median(industry),
+    Services = median(services)
+  ) %>%
+  rename(`Income group` = income_group) %>%
+  kable(
+    digits = 1, booktabs = TRUE,
+    caption = "Median within-country change in employment share by sector, 2010 to 2023 (percentage points)"
+  )
+```
+
 ## Does log income still line up with lower vulnerable employment once agriculture is held constant?
