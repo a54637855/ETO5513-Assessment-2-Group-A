@@ -97,3 +97,17 @@ tibble(
 ```
 
 Across 114 countries in 2023, higher log GDP per capita goes with less vulnerable employment (r = −0.76), but holding the agricultural share constant weakens this to −0.36 (Table \@ref(tab:a3-tab-vulnerable)). This is an association, not evidence that income causes the difference.
+
+```{r a3-fig-vulnerable, echo = FALSE, fig.cap = "Vulnerable employment against log GDP per capita, 2023, shaded by agricultural share, with a fitted line", fig.width = 7, fig.height = 4.5}
+ggplot(vuln_2023, aes(x = log_gdp, y = vulnerable)) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "grey40") +
+  geom_point(aes(colour = emp_agri), size = 2) +
+  scale_colour_viridis_c(direction = -1) +
+  labs(
+    x = "Log GDP per capita, 2023",
+    y = "Vulnerable employment (% of employment)",
+    colour = "Agricultural share (%)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
