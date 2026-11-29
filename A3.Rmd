@@ -63,3 +63,35 @@ jobs_a3 %>%
 The agricultural share fell in 105 of the 121 countries, and the largest falls came where agriculture employed more people in 2010 (Figure \@ref(fig:a3-fig-sector)).
 
 ## Does log income still line up with lower vulnerable employment once agriculture is held constant?
+
+```{r a3-tab-vulnerable, echo = FALSE}
+vuln_2023 <- jobs_a3 %>%
+  filter(year == 2023) %>%
+  select(country, income_group, vulnerable, gdp_pc, emp_agri) %>%
+  filter(!is.na(vulnerable), !is.na(gdp_pc), !is.na(emp_agri)) %>%
+  mutate(log_gdp = log(gdp_pc))
+
+# Partial correlation: correlate what is left of each variable after the agricultural share is regressed out
+partial_r <- cor(
+  resid(lm(vulnerable ~ emp_agri, data = vuln_2023)),
+  resid(lm(log_gdp ~ emp_agri, data = vuln_2023))
+)
+
+tibble(
+  Measure = c(
+    "Vulnerable employment and log GDP per capita",
+    "Vulnerable employment and agricultural share",
+    "Vulnerable employment and log GDP per capita, holding agricultural share constant"
+  ),
+  Correlation = c(
+    cor(vuln_2023$vulnerable, vuln_2023$log_gdp),
+    cor(vuln_2023$vulnerable, vuln_2023$emp_agri),
+    partial_r
+  ),
+  Countries = nrow(vuln_2023)
+) %>%
+  kable(
+    digits = 2, booktabs = TRUE,
+    caption = "Correlations with vulnerable employment across countries, 2023"
+  )
+```
