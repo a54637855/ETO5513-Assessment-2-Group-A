@@ -23,6 +23,7 @@ header-includes:
   - \usepackage{fvextra}
   - \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
 bibliography: references.bib
+csl: apa.csl
 link-citations: yes
 ---
 
