@@ -43,3 +43,5 @@ Section \@ref(a1-section) examines the topic of 'Women at Work', focusing on the
 Section \@ref(youth-employment) investigates the topic of youth employment. The questions asked are how youth employment and youth unemployment rates have varied across the years and, how youth employment differs per geographic region. 
 
 Section \@ref(jobs-economy) looks at how jobs move with the wider economy. It asks how COVID-19 affected employment and which regions had recovered by 2023, and whether faster GDP growth goes with rising employment.
+
+Section \@ref(structural-change-and-the-quality-of-jobs) asks whether employment left agriculture for services rather than industry between 2010 and 2023, and whether log income still goes with lower vulnerable employment once the agricultural share is held constant.
