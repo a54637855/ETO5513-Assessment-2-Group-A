@@ -111,3 +111,5 @@ ggplot(vuln_2023, aes(x = log_gdp, y = vulnerable)) +
   theme_minimal() +
   theme(legend.position = "bottom")
 ```
+
+The countries with the most vulnerable employment are mostly poor and farm-heavy, so much of the downward slope runs through agriculture (Figure \@ref(fig:a3-fig-vulnerable)).
