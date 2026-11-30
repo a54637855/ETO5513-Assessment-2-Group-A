@@ -118,4 +118,4 @@ ggplot(vuln_2023, aes(x = log_gdp, y = vulnerable)) +
   theme(legend.position = "bottom")
 ```
 
-The fitted line shows the raw pattern, before agriculture is held constant; farm-heavy countries sit at its poor end (Figure \@ref(fig:a3-fig-vulnerable)).
+The line is a linear fit to the raw points, not a causal effect, drawn before agriculture is held constant (Figure \@ref(fig:a3-fig-vulnerable)).
