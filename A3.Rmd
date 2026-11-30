@@ -1,1 +1,121 @@
-# A3
+# Structural change and the quality of jobs
+
+```{r a3-setup, echo = FALSE, message = FALSE, warning = FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(knitr)
+
+jobs_a3 <- read.csv("jobs_developing_2010_2023.csv")
+```
+
+This section is by Yang Liu. Sector shares, vulnerable employment, and GDP per capita are taken from the World Bank World Development Indicators, and the employment series are ILO modelled estimates [@worldbank2026wdi]. The tables and figures were built in R [@R-base] with dplyr, tidyr, ggplot2, and knitr [@R-dplyr; @R-tidyr; @R-ggplot2; @R-knitr].
+
+## Did employment leave agriculture for services rather than industry?
+
+Each country contributes one change: its 2023 employment share minus its 2010 share, in percentage points. The 121 countries with both years are kept. The table reports the median change in each income group, so one country's large swing does not set the group figure.
+
+```{r a3-tab-sector, echo = FALSE}
+sector_change <- jobs_a3 %>%
+  filter(year %in% c(2010, 2023)) %>%
+  select(country, income_group, year, emp_agri, emp_industry, emp_services) %>%
+  pivot_wider(names_from = year, values_from = c(emp_agri, emp_industry, emp_services)) %>%
+  transmute(
+    country, income_group,
+    agri = emp_agri_2023 - emp_agri_2010,
+    industry = emp_industry_2023 - emp_industry_2010,
+    services = emp_services_2023 - emp_services_2010
+  ) %>%
+  filter(!is.na(agri), !is.na(industry), !is.na(services))
+
+sector_change %>%
+  mutate(income_group = factor(income_group,
+    levels = c("Low income", "Lower middle income", "Upper middle income"))) %>%
+  group_by(income_group) %>%
+  summarise(
+    Countries = n(),
+    Agriculture = median(agri),
+    Industry = median(industry),
+    Services = median(services)
+  ) %>%
+  rename(`Income group` = income_group) %>%
+  kable(
+    digits = 1, booktabs = TRUE,
+    caption = "Median within-country change in employment share by sector, 2010 to 2023 (percentage points)"
+  )
+```
+
+In every income group, agriculture fell and services gained more than industry (Table \@ref(tab:a3-tab-sector)).
+
+```{r a3-fig-sector, echo = FALSE, fig.cap = "Agricultural employment share in 2010 against its change by 2023, one point per country", fig.width = 7, fig.height = 4.5}
+jobs_a3 %>%
+  filter(year == 2010) %>%
+  select(country, agri_2010 = emp_agri) %>%
+  inner_join(sector_change, by = "country") %>%
+  ggplot(aes(x = agri_2010, y = agri, colour = income_group)) +
+  geom_hline(yintercept = 0, colour = "grey60") +
+  geom_point(alpha = 0.8) +
+  labs(
+    x = "Agricultural share of employment, 2010 (%)",
+    y = "Change by 2023 (percentage points)",
+    colour = "Income group"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+A point below the zero line is a country whose agricultural share fell: 105 of the 121, with the largest falls where agriculture was larger in 2010 (Figure \@ref(fig:a3-fig-sector)). Employment left agriculture mainly for services, not industry, a path that McMillan and Rodrik [-@mcmillan2011] link to smaller productivity gains.
+
+## Does log income still line up with lower vulnerable employment once agriculture is held constant?
+
+Vulnerable employment is own-account and contributing family work, as a share of employment. The sample is the 114 countries with 2023 values for vulnerable employment, the agricultural share, and GDP per capita. Income is logged because it is right-skewed. The third correlation holds agriculture constant: it correlates what remains of each variable after predicting it from the agricultural share.
+
+```{r a3-tab-vulnerable, echo = FALSE}
+vuln_2023 <- jobs_a3 %>%
+  filter(year == 2023) %>%
+  select(country, income_group, vulnerable, gdp_pc, emp_agri) %>%
+  filter(!is.na(vulnerable), !is.na(gdp_pc), !is.na(emp_agri)) %>%
+  mutate(log_gdp = log(gdp_pc))
+
+# Partial correlation: correlate what is left of each variable after the agricultural share is regressed out
+partial_r <- cor(
+  resid(lm(vulnerable ~ emp_agri, data = vuln_2023)),
+  resid(lm(log_gdp ~ emp_agri, data = vuln_2023))
+)
+
+tibble(
+  Measure = c(
+    "Vulnerable employment and log GDP per capita",
+    "Vulnerable employment and agricultural share",
+    "Vulnerable employment and log GDP per capita, holding agricultural share constant"
+  ),
+  Correlation = c(
+    cor(vuln_2023$vulnerable, vuln_2023$log_gdp),
+    cor(vuln_2023$vulnerable, vuln_2023$emp_agri),
+    partial_r
+  ),
+  Countries = nrow(vuln_2023)
+) %>%
+  kable(
+    digits = 2, booktabs = TRUE,
+    caption = "Correlations with vulnerable employment across countries, 2023"
+  )
+```
+
+Higher income goes with less vulnerable employment (−0.76), but among countries with the same agricultural share the link weakens to −0.36 (Table \@ref(tab:a3-tab-vulnerable)). This is an association, not an effect of income.
+
+```{r a3-fig-vulnerable, echo = FALSE, fig.cap = "Vulnerable employment against log GDP per capita, 2023, shaded by agricultural share, with a fitted line", fig.width = 7, fig.height = 4.5}
+ggplot(vuln_2023, aes(x = log_gdp, y = vulnerable)) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "grey40") +
+  geom_point(aes(colour = emp_agri), size = 2) +
+  scale_colour_viridis_c(direction = -1) +
+  labs(
+    x = "Log GDP per capita, 2023",
+    y = "Vulnerable employment (% of employment)",
+    colour = "Agricultural share (%)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+The line is a linear fit to the raw points, not a causal effect, drawn before agriculture is held constant (Figure \@ref(fig:a3-fig-vulnerable)).

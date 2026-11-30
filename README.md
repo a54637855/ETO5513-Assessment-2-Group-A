@@ -53,5 +53,8 @@ The built report goes to `_book/`, which is not tracked by Git.
 - Before starting work, update your branch with `git fetch origin` and `git merge origin/main`.
 - Chunk labels start with the section name (e.g. `a4-fig1`) so they stay unique when the book is merged.
 
+## Generative AI
+Yang Liu used generative AI tools while preparing Section A3 (*"Structural Change and the Quality of Jobs"*). Specifically, AI was used to refine the clarity and phrasing of the report text, as well as to assist in searching for and summarizing reference articles retrieved from Google Scholar.
+
 ## Licence
 The code and text in this repository are released under the MIT License, see [LICENSE](LICENSE). The data remain under the World Bank's CC BY 4.0 licence.
