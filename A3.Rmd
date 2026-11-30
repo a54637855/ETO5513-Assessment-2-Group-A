@@ -102,7 +102,7 @@ tibble(
   )
 ```
 
-Higher income goes with less vulnerable employment (−0.76), but among countries with the same agricultural share the link weakens to −0.36 (Table \@ref(tab:a3-tab-vulnerable)). This is an association, not an effect of income.
+Higher income goes with less vulnerable employment ($-0.76$), but among countries with the same agricultural share the link weakens to $-0.36$ (Table \@ref(tab:a3-tab-vulnerable)). This is an association, not an effect of income.
 
 ```{r a3-fig-vulnerable, echo = FALSE, fig.cap = "Vulnerable employment against log GDP per capita, 2023, shaded by agricultural share, with a fitted line", fig.width = 7, fig.height = 4.5}
 ggplot(vuln_2023, aes(x = log_gdp, y = vulnerable)) +
