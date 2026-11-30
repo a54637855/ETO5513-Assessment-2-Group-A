@@ -11,6 +11,8 @@ jobs_a3 <- read.csv("jobs_developing_2010_2023.csv")
 
 ## Did employment leave agriculture for services rather than industry?
 
+Each country contributes one change: its 2023 employment share minus its 2010 share, in percentage points. The 121 countries with both years are kept. The table reports the median change in each income group, so one country's large swing does not set the group figure.
+
 ```{r a3-tab-sector, echo = FALSE}
 sector_change <- jobs_a3 %>%
   filter(year %in% c(2010, 2023)) %>%
@@ -41,7 +43,7 @@ sector_change %>%
   )
 ```
 
-In every income group, the median country moved employment out of agriculture and mostly into services, while the industry share barely changed (Table \@ref(tab:a3-tab-sector)).
+In every income group, agriculture fell and services gained more than industry (Table \@ref(tab:a3-tab-sector)).
 
 ```{r a3-fig-sector, echo = FALSE, fig.cap = "Agricultural employment share in 2010 against its change by 2023, one point per country", fig.width = 7, fig.height = 4.5}
 jobs_a3 %>%
@@ -60,7 +62,7 @@ jobs_a3 %>%
   theme(legend.position = "bottom")
 ```
 
-The agricultural share fell in 105 of the 121 countries, and the largest falls came where agriculture employed more people in 2010 (Figure \@ref(fig:a3-fig-sector)).
+A point below the zero line is a country whose agricultural share fell: 105 of the 121, with the largest falls where agriculture was larger in 2010 (Figure \@ref(fig:a3-fig-sector)). Employment left agriculture mainly for services, not industry.
 
 ## Does log income still line up with lower vulnerable employment once agriculture is held constant?
 
