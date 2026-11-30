@@ -8,12 +8,12 @@ How many people in developing economies have jobs, who is left out, and how do j
 ## Sections and authors
 | Section | Topic | Author | Branch |
 |---|---|---|---|
-| Introduction | Background and research questions | a54637855 | `A1-fixes-and-introduction` |
+| Introduction | Background and research questions | a54637855, Haris Muhammadzai, Trang Nguyen, Yang Liu | `A1-fixes-and-introduction`, `haris_muhammadzai`, `trang_nguyen`, `yang_liu` |
 | A1 | Women at work | a54637855 | `A1` |
 | A2 | Youth and employment | Haris Muhammadzai | `haris_muhammadzai` |
 | A3 | Structural change and the quality of jobs | Yang Liu | `yang_liu` |
 | A4 | Jobs and the economy | Trang Nguyen | `trang_nguyen` |
-| Conclusion | Key findings and limitations | Haris Muhammadzai | `haris_muhammadzai` |
+| Conclusion | Key findings and limitations | a54637855, Haris Muhammadzai, Trang Nguyen, Yang Liu | `A1-fixes-and-introduction`, `haris_muhammadzai`, `trang_nguyen`, `yang_liu` |
 
 ## Data
 - **File:** `jobs_developing_2010_2023.csv`: 124 developing countries, 2010–2023, one row per country-year (1,736 rows).
