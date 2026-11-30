@@ -66,6 +66,8 @@ A point below the zero line is a country whose agricultural share fell: 105 of t
 
 ## Does log income still line up with lower vulnerable employment once agriculture is held constant?
 
+Vulnerable employment is own-account and contributing family work, as a share of employment. The sample is the 114 countries with 2023 values for vulnerable employment, the agricultural share, and GDP per capita. Income is logged because it is right-skewed. The third correlation holds agriculture constant: it correlates what remains of each variable after predicting it from the agricultural share.
+
 ```{r a3-tab-vulnerable, echo = FALSE}
 vuln_2023 <- jobs_a3 %>%
   filter(year == 2023) %>%
@@ -98,7 +100,7 @@ tibble(
   )
 ```
 
-Across 114 countries in 2023, higher log GDP per capita goes with less vulnerable employment (r = −0.76), but holding the agricultural share constant weakens this to −0.36 (Table \@ref(tab:a3-tab-vulnerable)). This is an association, not evidence that income causes the difference.
+Higher income goes with less vulnerable employment (−0.76), but among countries with the same agricultural share the link weakens to −0.36 (Table \@ref(tab:a3-tab-vulnerable)). This is an association, not an effect of income.
 
 ```{r a3-fig-vulnerable, echo = FALSE, fig.cap = "Vulnerable employment against log GDP per capita, 2023, shaded by agricultural share, with a fitted line", fig.width = 7, fig.height = 4.5}
 ggplot(vuln_2023, aes(x = log_gdp, y = vulnerable)) +
@@ -114,4 +116,4 @@ ggplot(vuln_2023, aes(x = log_gdp, y = vulnerable)) +
   theme(legend.position = "bottom")
 ```
 
-The countries with the most vulnerable employment are mostly poor and farm-heavy, so much of the downward slope runs through agriculture (Figure \@ref(fig:a3-fig-vulnerable)).
+The fitted line shows the raw pattern, before agriculture is held constant; farm-heavy countries sit at its poor end (Figure \@ref(fig:a3-fig-vulnerable)).
