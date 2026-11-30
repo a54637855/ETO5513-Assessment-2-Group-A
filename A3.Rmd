@@ -9,7 +9,7 @@ library(knitr)
 jobs_a3 <- read.csv("jobs_developing_2010_2023.csv")
 ```
 
-This section is by Yang Liu. Sector shares, vulnerable employment, and GDP per capita are taken from the World Bank World Development Indicators, and the employment series are ILO modelled estimates [@worldbank2026wdi].
+This section is by Yang Liu. Sector shares, vulnerable employment, and GDP per capita are taken from the World Bank World Development Indicators, and the employment series are ILO modelled estimates [@worldbank2026wdi]. The tables and figures were built in R [@R-base] with dplyr, tidyr, ggplot2, and knitr [@R-dplyr; @R-tidyr; @R-ggplot2; @R-knitr].
 
 ## Did employment leave agriculture for services rather than industry?
 
