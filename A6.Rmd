@@ -12,3 +12,7 @@ Youth employment decreased from 37.11% in 2010 to 33.07% in 2020, whilst youth u
 
 COVID-19 was the only major shock to employment between 2010 and 2023 (Section \@ref(jobs-economy)). By 2023 the median rate was back above its pre-COVID level, but only 46% of countries had fully recovered. Employment barely followed GDP growth in normal years and only tracked it closely in 2020. As the data are ILO modelled estimates and the results are correlations, these findings should be read with caution.
 
+## Structural change and the quality of jobs
+
+Employment left agriculture mainly for services rather than industry between 2010 and 2023 (Section \@ref(structural-change-and-the-quality-of-jobs)). The median agricultural share fell in every income group while services gained more than industry, and the share fell in 105 of the 121 countries. Higher income goes with less vulnerable employment, but holding the agricultural share constant weakens that link from $-0.76$ to $-0.36$. That is an association, not an effect of income.
+
