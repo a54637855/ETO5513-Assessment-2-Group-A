@@ -9,6 +9,8 @@ library(knitr)
 jobs_a3 <- read.csv("jobs_developing_2010_2023.csv")
 ```
 
+This section is by Yang Liu. Sector shares, vulnerable employment, and GDP per capita are taken from the World Bank World Development Indicators, and the employment series are ILO modelled estimates [@worldbank2026wdi].
+
 ## Did employment leave agriculture for services rather than industry?
 
 Each country contributes one change: its 2023 employment share minus its 2010 share, in percentage points. The 121 countries with both years are kept. The table reports the median change in each income group, so one country's large swing does not set the group figure.
