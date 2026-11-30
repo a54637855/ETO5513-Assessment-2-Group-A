@@ -36,6 +36,8 @@ knitr::opts_chunk$set(message = FALSE, warning = FALSE)
 
 This assessment seeks to provide analysis and insight on jobs and employment rates in developing countries. Using World Bank data [@worldbank2026wdi] from 2010-2023, each team member will focus on a specific sub section of the wider topic. 
 
+Having a job is not the same as having a secure one: as workers leave farming, the kind of work they move into shapes both productivity and job quality. The shared file covers 124 low- and middle-income countries, with ILO modelled estimates of employment and World Bank GDP per capita.
+
 Section \@ref(a1-section) examines the topic of 'Women at Work', focusing on the changes in the womens employment rate across time, geographic region and economic income group. The difference in employment rates between men and women will also be analysed.  
 
 Section \@ref(youth-employment) investigates the topic of youth employment. The questions asked are how youth employment and youth unemployment rates have varied across the years and, how youth employment differs per geographic region. 
