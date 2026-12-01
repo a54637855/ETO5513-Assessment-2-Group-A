@@ -35,9 +35,10 @@ The built report goes to `_book/`, which is not tracked by Git.
 
 ## How to reproduce the report
 1. Install R and RStudio.
-2. Install the R packages and a LaTeX distribution (needed once for the PDF):
+2. From the project folder, install the locked package versions and a LaTeX distribution (needed once for the PDF). `renv::restore()` installs the versions recorded in `renv.lock`. A reader who already has LaTeX can skip `tinytex::install_tinytex()`.
    ```r
-   install.packages(c("bookdown", "rmarkdown", "knitr", "tidyverse", "tinytex"))
+   install.packages("renv")
+   renv::restore()
    tinytex::install_tinytex()
    ```
 3. Clone the repository and open `ETO5513-Assessment-2-Group-A.Rproj` in RStudio.
