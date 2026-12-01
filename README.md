@@ -255,3 +255,7 @@ One graph for the whole team. It is the output of `git log --oneline --graph --d
 * 45e19f8 Setting up initial template using bookdown
 * e26a486 Initial commit
 ```
+
+## Team checklist
+
+The team checklist is the GitHub issue [Checklist: sections, repo quality, and a clean merge](https://github.com/a54637855/ETO5513-Assessment-2-Group-A/issues/10). Every box is ticked and the issue is closed.
