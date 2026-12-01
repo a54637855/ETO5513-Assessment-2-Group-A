@@ -64,3 +64,12 @@ Assessment_2_ETO5513_files/
 
 # macOS folder metadata
 .DS_Store
+
+# renv project library (restored from renv.lock, not tracked)
+renv/library/
+renv/local/
+renv/cellar/
+renv/lock/
+renv/python/
+renv/sandbox/
+renv/staging/
