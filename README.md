@@ -259,3 +259,7 @@ One graph for the whole team. It is the output of `git log --oneline --graph --d
 ## Team checklist
 
 The team checklist is the GitHub issue [Checklist: sections, repo quality, and a clean merge](https://github.com/a54637855/ETO5513-Assessment-2-Group-A/issues/10). Every box is ticked and the issue is closed.
+
+## Final version
+
+The finished report is the annotated tag `assessment-2-final`. That commit contains every analysis section, the introduction, and the conclusion. It is an annotated tag. After the following step, `master` points at the same commit as `main`. Inspect it with `git show assessment-2-final`.
